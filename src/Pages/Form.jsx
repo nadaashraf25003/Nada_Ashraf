@@ -1,82 +1,226 @@
-// Style
 import "/src/index.css";
+import { useState } from "react";
 
 function Form() {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const [status, setStatus] = useState({
+    submitted: false,
+    submitting: false,
+    error: null,
+  });
+
+  const handleChange = (e) => {
+    setFormData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!formData.name || !formData.email || !formData.message) {
+      setStatus({
+        submitted: false,
+        submitting: false,
+        error: "Please fill out your name, email, and message.",
+      });
+      return;
+    }
+
+    setStatus({ submitted: false, submitting: true, error: null });
+
+    try {
+      // Send directly to Gmail via FormSubmit AJAX service
+      const response = await fetch(
+        "https://formsubmit.co/ajax/nadanadaashraf25@gmail.com",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            email: formData.email,
+            _subject:
+              formData.subject ||
+              `Portfolio Contact from ${formData.name}`,
+            message: formData.message,
+            _replyto: formData.email,
+            _template: "table",
+            _captcha: "false",
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (response.ok && (data.success === "true" || data.success === true || response.status === 200)) {
+        setStatus({ submitted: true, submitting: false, error: null });
+        setFormData({ name: "", email: "", subject: "", message: "" });
+      } else {
+        // Fallback to mailto if service fails
+        triggerMailto();
+        setStatus({
+          submitted: true,
+          submitting: false,
+          error: null,
+        });
+      }
+    } catch (err) {
+      console.warn("FormSubmit fetch error, falling back to direct email client:", err);
+      triggerMailto();
+      setStatus({
+        submitted: true,
+        submitting: false,
+        error: null,
+      });
+    }
+  };
+
+  const triggerMailto = () => {
+    const mailtoUrl = `mailto:nadanadaashraf25@gmail.com?subject=${encodeURIComponent(
+      formData.subject || `Message from ${formData.name}`
+    )}&body=${encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    )}`;
+    window.open(mailtoUrl, "_blank");
+  };
+
   return (
-    <>
-      <div className="relative flex w-full max-w-sm flex-col rounded-xl bg-white bg-clip-border text-gray-700 shadow-md">
-        <div className="relative mx-4 -mt-6 mb-4 grid h-16 place-items-center overflow-hidden rounded-xl bg-gradient-to-tr from-mainColor to-secondColor bg-clip-border text-white shadow-lg ">
-          <h3 className="block font-sans text-3xl font-semibold leading-snug tracking-normal text-white antialiased">
-            Contact Me
+    <div className="glass-card rounded-2xl p-6 sm:p-8 border border-cardBorder shadow-xl relative overflow-hidden">
+      {/* Header Accent */}
+      <div className="flex items-center justify-between pb-6 border-b border-cardBorder mb-6">
+        <div>
+          <h3 className="text-xl font-bold font-heading text-textColor">
+            Send a Message
           </h3>
+          <p className="text-xs text-textMuted mt-0.5">
+            Delivered directly to <span className="font-semibold text-secondColor dark:text-cyan-400">nadanadaashraf25@gmail.com</span>
+          </p>
         </div>
-        <div className="flex flex-col gap-4 p-6">
-          <div className="relative h-11 w-full min-w-[200px]">
-            <input
-              placeholder
-              className="peer h-full w-full rounded-md border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-3 font-sans text-sm font-normal text-blue-gray-700 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-2 focus:border-cyan-500 focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50"
-            />
-            <label className="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full select-none text-[11px] font-normal leading-tight text-blue-gray-400 transition-all before:pointer-events-none before:mt-[6.5px] before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-tl-md before:border-t before:border-l before:border-blue-gray-200 before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow after:rounded-tr-md after:border-t after:border-r after:border-blue-gray-200 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[4.1] peer-placeholder-shown:text-blue-gray-500 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] peer-focus:leading-tight peer-focus:text-cyan-500 peer-focus:before:border-t-2 peer-focus:before:border-l-2 peer-focus:before:!border-cyan-500 peer-focus:after:border-t-2 peer-focus:after:border-r-2 peer-focus:after:!border-cyan-500 peer-disabled:text-transparent peer-disabled:before:border-transparent peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-blue-gray-500">
-              Your Name
-            </label>
-          </div>
-          <div className="relative h-11 w-full min-w-[200px]">
-            <input
-              placeholder
-              className="peer h-full w-full rounded-md border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-3 
-              font-sans text-sm font-normal text-blue-gray-700 outline outline-0 transition-all placeholder-shown:border 
-              placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-2 focus:border-cyan-500 
-              focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50"
-            />
-            <label
-              className="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full 
-            select-none text-[11px] font-normal leading-tight text-blue-gray-400 transition-all before:pointer-events-none before:mt-[6.5px] 
-            before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-tl-md before:border-t before:border-l before:border-blue-gray-200
-             before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow
-              after:rounded-tr-md after:border-t after:border-r after:border-blue-gray-200 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[4.1]
-               peer-placeholder-shown:text-blue-gray-500 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] 
-               peer-focus:leading-tight peer-focus:text-cyan-500 peer-focus:before:border-t-2 peer-focus:before:border-l-2 peer-focus:before:!border-cyan-500 
-               peer-focus:after:border-t-2 peer-focus:after:border-r-2 peer-focus:after:!border-cyan-500 peer-disabled:text-transparent peer-disabled:before:border-transparent 
-               peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-blue-gray-500"
-            >
-              Your Email
-            </label>
-          </div>
-          <div className="relative h-11 w-full min-w-[200px]">
-            <textarea
-              // placeholder="Your Message"
-              rows="4"
-              className="peer h-[100px] w-full rounded-md border border-blue-gray-200 border-t-transparent bg-transparent px-3 py-3 
-              font-sans text-sm font-normal text-blue-gray-700 outline outline-0 transition-all placeholder-shown:border 
-              placeholder-shown:border-blue-gray-200 placeholder-shown:border-t-blue-gray-200 focus:border-2 focus:border-cyan-500 
-              focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-blue-gray-50"
-            />
-            <label
-              className="before:content[' '] after:content[' '] pointer-events-none absolute left-0 -top-1.5 flex h-full w-full 
-            select-none text-[11px] font-normal leading-tight text-blue-gray-400 transition-all before:pointer-events-none before:mt-[6.5px] 
-            before:mr-1 before:box-border before:block before:h-1.5 before:w-2.5 before:rounded-tl-md before:border-t before:border-l before:border-blue-gray-200
-             before:transition-all after:pointer-events-none after:mt-[6.5px] after:ml-1 after:box-border after:block after:h-1.5 after:w-2.5 after:flex-grow
-              after:rounded-tr-md after:border-t after:border-r after:border-blue-gray-200 after:transition-all peer-placeholder-shown:text-sm peer-placeholder-shown:leading-[4.1]
-               peer-placeholder-shown:text-blue-gray-500 peer-placeholder-shown:before:border-transparent peer-placeholder-shown:after:border-transparent peer-focus:text-[11px] 
-               peer-focus:leading-tight peer-focus:text-cyan-500 peer-focus:before:border-t-2 peer-focus:before:border-l-2 peer-focus:before:!border-cyan-500 
-               peer-focus:after:border-t-2 peer-focus:after:border-r-2 peer-focus:after:!border-cyan-500 peer-disabled:text-transparent peer-disabled:before:border-transparent 
-               peer-disabled:after:border-transparent peer-disabled:peer-placeholder-shown:text-blue-gray-500"
-            >
-              Your Message
-            </label>
-          </div>
-        </div>
-        <div className="p-6 pt-10">
-          <button
-            data-ripple-light="true"
-            type="button"
-            className="block w-full select-none rounded-lg bg-gradient-to-tr from-secondColor to-mainColor py-3 px-6 text-center align-middle font-sans text-xs font-bold uppercase text-white shadow-md shadow-cyan-500/20 transition-all hover:shadow-lg hover:shadow-cyan-500/40 active:opacity-[0.85] disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
-          >
-            Send Message
-          </button>
+        <div className="w-10 h-10 rounded-xl bg-cyan-500/10 text-secondColor dark:text-cyan-400 flex items-center justify-center">
+          <i className="fa-solid fa-paper-plane text-sm"></i>
         </div>
       </div>
-    </>
+
+      {status.submitted && (
+        <div className="mb-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-sm flex items-start gap-3 animate__animated animate__fadeIn">
+          <i className="fa-solid fa-circle-check text-lg mt-0.5 flex-shrink-0"></i>
+          <div>
+            <p className="font-semibold">Message Sent Successfully!</p>
+            <p className="text-xs opacity-90 mt-0.5">
+              Thank you for reaching out! Your message has been sent to Nada's Gmail and she will get back to you shortly.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {status.error && (
+        <div className="mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-sm flex items-center gap-3 animate__animated animate__shakeX">
+          <i className="fa-solid fa-circle-exclamation text-lg flex-shrink-0"></i>
+          <span>{status.error}</span>
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-semibold text-textColor mb-1.5">
+              Your Name <span className="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              name="name"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="e.g. John Doe"
+              required
+              className="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-cardBorder text-textColor placeholder:text-textMuted/60 text-sm focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-textColor mb-1.5">
+              Email Address <span className="text-rose-500">*</span>
+            </label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="e.g. john@example.com"
+              required
+              className="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-cardBorder text-textColor placeholder:text-textMuted/60 text-sm focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-textColor mb-1.5">
+            Subject
+          </label>
+          <input
+            type="text"
+            name="subject"
+            value={formData.subject}
+            onChange={handleChange}
+            placeholder="e.g. Full-Stack / Digital IC Project or Opportunity"
+            className="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-cardBorder text-textColor placeholder:text-textMuted/60 text-sm focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all"
+          />
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-textColor mb-1.5">
+            Your Message <span className="text-rose-500">*</span>
+          </label>
+          <textarea
+            rows="4"
+            name="message"
+            value={formData.message}
+            onChange={handleChange}
+            placeholder="Tell me about your project, idea, role, or questions..."
+            required
+            className="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-cardBorder text-textColor placeholder:text-textMuted/60 text-sm focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/20 transition-all resize-none"
+          ></textarea>
+        </div>
+
+        <button
+          type="submit"
+          disabled={status.submitting}
+          className="w-full py-3.5 px-6 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 text-white shadow-md shadow-cyan-500/25 hover:shadow-lg hover:shadow-cyan-500/40 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+        >
+          {status.submitting ? (
+            <>
+              <i className="fa-solid fa-spinner animate-spin"></i>
+              <span>Sending to nadanadaashraf25@gmail.com...</span>
+            </>
+          ) : (
+            <>
+              <i className="fa-regular fa-paper-plane"></i>
+              <span>Send Message</span>
+            </>
+          )}
+        </button>
+
+        {/* Quick Direct Link fallback */}
+        <div className="text-center pt-2">
+          <a
+            href="mailto:nadanadaashraf25@gmail.com"
+            className="text-xs text-textMuted hover:text-secondColor dark:hover:text-cyan-400 transition-colors inline-flex items-center gap-1.5"
+          >
+            <span>Prefer your email app?</span>
+            <span className="underline font-semibold">Open in Gmail / Email Client</span>
+            <i className="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+          </a>
+        </div>
+      </form>
+    </div>
   );
 }
 

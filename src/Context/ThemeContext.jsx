@@ -1,27 +1,40 @@
-// React
 import { createContext, useEffect, useState } from "react";
 
-// Create Context
 export const ThemeContext = createContext();
 
-// Use Context
 const ThemeProvider = ({ children }) => {
-  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved) return saved;
+    return "dark"; // Default to premium dark mode
+  });
 
   const toggleTheme = () => {
-    const newTheme = theme === "light" ? "dark" : "light";
+    const newTheme = theme === "dark" ? "light" : "dark";
     setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
   };
 
   useEffect(() => {
-    document.documentElement.classList.toggle("light");
+    const root = document.documentElement;
+    const body = document.body;
+    if (theme === "dark") {
+      root.classList.add("dark");
+      body.classList.add("dark");
+      root.classList.remove("light");
+      body.classList.remove("light");
+    } else {
+      root.classList.remove("dark");
+      body.classList.remove("dark");
+      root.classList.add("light");
+      body.classList.add("light");
+    }
   }, [theme]);
 
   return (
-    <ThemeContext value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
-    </ThemeContext>
+    </ThemeContext.Provider>
   );
 };
 

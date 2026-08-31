@@ -1,77 +1,78 @@
-// Style
 import "/src/index.css";
-
-// React
-import { useNavigate } from "react-router";
-
-// db
 import { services } from "../../db";
 
 function Services() {
-  const navigate = useNavigate();
-  const details = () => {
-    navigate("/Services/5"); // 5 => Services ID
-  };
   return (
-    <>
-      <div
-        className="cover  px-16 items-center  max-md:flex-wrap max-md:text-center gap-4
-      py-[10%]"
-      >
-        <p
-          className="text-5xl font-bold max-md:text-4xl text-OrangeColor mb-10 flex items-end gap-3
-        animate__animated animate__fadeInDown "
-        >
-          Services
-          <span className="block h-[5px] max-md:hidden w-[70%] bg-PrimSecColor "></span>
-        </p>
+    <section className="py-16 px-6 sm:px-10 lg:px-12 relative">
+      {/* Section Header */}
+      <div className="flex flex-col mb-12">
+        <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-secondColor dark:text-cyan-400 uppercase mb-2">
+          <span className="w-8 h-[2px] bg-cyan-500"></span>
+          <span>Services & Solutions</span>
+        </div>
+        <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-textColor">
+          What I Can Build For You
+        </h2>
+      </div>
 
-        <div className="container grid grid-cols-3 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1 max-lg:items-center">
-          {services.map((service) => (
-            <div
-              key={service.id}
-              className="card bg-[#0A152F] p-5 rounded-lg text-center
-            border-0 border-t-4 border-OrangeColor shadow-lg hover:scale-[1.02] transition duration-300"
-            >
-              <div className="tools flex items-center gap-3 mb-5">
-                <div className="circle ">
-                  <span className="bg-[#ff605c] inline-block w-[15px] h-[15px] rounded-full" />
+      {/* Services Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {services.map((service) => (
+          <div
+            key={service.id}
+            className="glass-card rounded-2xl p-6 sm:p-7 border border-cardBorder hover:border-cyan-500/40 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group"
+          >
+            <div>
+              {/* Card Window Top Header Dots */}
+              <div className="flex items-center justify-between mb-5">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                  <span className="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                  <span className="w-3 h-3 rounded-full bg-emerald-500/80"></span>
                 </div>
-                <div className="circle  ">
-                  <span className="bg-[#ffbd44] inline-block w-[15px] h-[15px] rounded-full" />
-                </div>
-                <div className="circle  ">
-                  <span className="bg-[#00ca4e] inline-block w-[15px] h-[15px] rounded-full" />
-                </div>
+                <span className="text-xs font-mono font-semibold text-textMuted bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 rounded">
+                  0{service.id}
+                </span>
               </div>
-              <div className="text-4xl mb-4">{service.icon}</div>
 
-              <h2 className="bg-gradient-to-r from-[#2eadff] via-[#3d83ff] to-[#7e61ff] bg-clip-text text-transparent font-extrabold text-l  mb-2">
+              {/* Service Icon */}
+              <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 dark:bg-cyan-500/20 text-2xl flex items-center justify-center mb-4 group-hover:scale-110 group-hover:bg-cyan-500/25 transition-all duration-300">
+                <span>{service.icon}</span>
+              </div>
+
+              {/* Title & Description */}
+              <h3 className="text-xl font-bold font-heading text-textColor mb-2.5 group-hover:text-secondColor dark:group-hover:text-cyan-400 transition-colors">
                 {service.title}
-              </h2>
-              <p className="text-white  leading-relaxed">
+              </h3>
+              <p className="text-textMuted text-sm leading-relaxed mb-6">
                 {service.description}
               </p>
             </div>
-          ))}
-        </div>
 
-        <div className="mt-10 flex flex-col items-center justify-center ">
-          <a
-            href="https://wa.me/201143942227"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <button className="button">
-              <div class="text">
-                Let's work Together
-                <i className="fa-brands fa-whatsapp ml-5"></i>
-              </div>
-            </button>
-          </a>
-        </div>
+            {/* Inquire Link */}
+            <div className="pt-4 border-t border-cardBorder flex items-center justify-between">
+              <span className="text-xs font-semibold text-secondColor dark:text-cyan-400 group-hover:underline">
+                Discuss Project →
+              </span>
+              <i className="fa-solid fa-arrow-right-long text-xs text-secondColor dark:text-cyan-400 transform group-hover:translate-x-1 transition-transform"></i>
+            </div>
+          </div>
+        ))}
       </div>
-    </>
+
+      {/* Direct CTA */}
+      <div className="mt-12 text-center">
+        <a
+          href="https://wa.me/201143942227"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary"
+        >
+          <i className="fa-brands fa-whatsapp text-lg"></i>
+          <span>Let's Discuss Your Project on WhatsApp</span>
+        </a>
+      </div>
+    </section>
   );
 }
 

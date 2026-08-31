@@ -1,33 +1,43 @@
-/* =========== Education ===========  */
+/* =========== Education & Diplomas ===========  */
 export const education = [
   {
     id: 1,
     title: "B.Sc. in Communication & Electronics Engineering",
-    institution: "Shubra Faculty of Engineering – Benha University",
+    institution: "Shoubra Faculty of Engineering – Benha University",
     description:
-      "Currently in 3rd year, studying courses such as Computer Organization, Communication Systems, Electronics, and Programming. Active in ICPC Competitive Programming team and student activities.",
+      "Fourth-year engineering student. Cumulative Grade: Excellent. Core focus on Digital IC Design, Computer Architecture, Communication Systems, Electronics, and ICPC Competitive Programming.",
     period: "2022 – 2027 (Expected)",
     icon: "fa-solid fa-graduation-cap",
-    status: "Ongoing",
+    status: "Cumulative Grade: Excellent",
   },
   {
     id: 2,
-    title: ".NET Full Stack Development Training",
-    institution: "DEPI Program",
+    title: "Digital IC Design Diploma (RTL-to-GDS ASIC Flow)",
+    institution: "Under supervision of Eng. Ali El-Temsah",
     description:
-      "Learned C#, ASP.NET MVC, APIs, EF Core, LINQ, and full-stack project development. Built practical applications integrating frontend & backend.",
-    period: "Ongoing: 2025",
-    icon: "fa-solid fa-graduation-cap",
-    status: "Ongoing",
+      "Comprehensive ASIC flow training covering efficient Verilog RTL coding, self-checking testbenches, TCL scripting, STA, low-power design, Clock Domain Crossing (CDC), Lint/CDC/RDC in SpyGlass, RTL synthesis using Synopsys Design Compiler, DFT insertion, and formal verification in Formality, completed with an end-to-end RTL-to-GDS capstone digital system.",
+    period: "Jun 2026 – Sep 2026",
+    icon: "fa-solid fa-microchip",
+    status: "Completed",
   },
   {
     id: 3,
-    title: "Front-End Development Training",
+    title: ".NET Full Stack Development Training",
+    institution: "DEPI Program (Digital Egypt Pioneers Initiative)",
+    description:
+      "Learned C#, ASP.NET MVC, RESTful APIs, EF Core, LINQ, SQL Server, and full-stack project development. Built scalable enterprise applications integrating React frontends with .NET backends.",
+    period: "Jun 2025 – Dec 2025",
+    icon: "fa-solid fa-code",
+    status: "Completed",
+  },
+  {
+    id: 4,
+    title: "Front-End & React Development Training",
     institution: "ITI (Information Technology Institute)",
     description:
-      "Covered advanced front-end concepts including React, Routing, State Management, Authentication, and API integration. Developed a final project: Freelancing Platform with authentication, protected routes, and state management.",
+      "Covered advanced front-end architecture including React, Routing, State Management, Authentication, and API integration. Developed SkilledBridge Freelancing Platform with full authentication & protected routes.",
     period: "Completed: 2025",
-    icon: "fa-solid fa-graduation-cap",
+    icon: "fa-brands fa-react",
     status: "Completed",
   },
 ];
@@ -35,18 +45,26 @@ export const education = [
 /* =========== Experiences ===========  */
 export const experiences = [
   {
+    role: "Digital IC Design & RTL Engineer Trainee",
+    organization: "Digital IC Design Diploma (Eng. Ali El-Temsah)",
+    duration: "Jun 2026 – Sep 2026 · 3 mos",
+    details: [
+      "Designed and verified a low-power multi-clock digital system from RTL to GDSII using Verilog HDL.",
+      "Engineered RTL blocks: UART transceiver, ALU, register file, sync/async FIFOs, clock divider, clock gating, synchronizers, and controller FSM.",
+      "Developed self-checking testbenches and validated functional coverage across corner cases in ModelSim/Questa.",
+      "Performed logic synthesis with Synopsys Design Compiler and resolved Lint/CDC/RDC violations with SpyGlass.",
+      "Verified RTL-to-netlist logical equivalence using Synopsys Formality and carried the physical design through CTS, routing, timing closure, and GDSII generation.",
+    ],
+  },
+  {
     role: "Full-Stack .NET Developer Trainee",
     organization: "Coding Developer · Internship (Remote)",
     duration: "Jan 2026 · 1 mo",
     details: [
-      "Completed professional training in full-stack web development with a focus on enterprise applications using .NET and React.",
       "Worked on Appsales ERP, a real-world enterprise system for managing sales operations, customers, branches, and financial transactions.",
-      "Developed frontend interfaces using React and Vite.",
-      "Built RESTful APIs using ASP.NET and .NET and integrated frontend/backend communication.",
-      "Implemented secure authentication using JWT.",
-      "Designed and managed relational databases using SQL Server.",
-      "Implemented business logic for order processing, financial calculations, and reporting.",
-      "Strengthened skills in scalable full-stack architecture and collaborative delivery of real business requirements.",
+      "Developed responsive frontend interfaces using React, Vite, and modern UI libraries.",
+      "Built RESTful APIs using ASP.NET Core and integrated frontend/backend communication with JWT authentication.",
+      "Designed and managed relational databases with SQL Server and Entity Framework Core.",
     ],
   },
   {
@@ -55,20 +73,28 @@ export const experiences = [
     duration: "Jun 2025 – Dec 2025 · 7 mos",
     details: [
       "Completed Full Stack .NET Development training covering both front-end and back-end technologies.",
-      "Learned and practiced C#, ASP.NET MVC, EF Core, LINQ, SQL Server, and APIs.",
-      "Built responsive front-end applications using HTML, CSS, JavaScript, and Angular.",
-      "Explored software design patterns, authentication and authorization, and database integration.",
-      "Developed end-to-end web applications while applying Agile principles and version control with Git/GitHub.",
+      "Practiced C#, ASP.NET MVC, EF Core, LINQ, SQL Server, and REST APIs.",
+      "Built responsive front-end applications with React, TypeScript, and Tailwind CSS.",
+      "Developed Learnify LMS as an end-to-end full-stack capstone project.",
     ],
   },
   {
     role: "Front-End Instructor",
-    organization: "Shubra Faculty of Engineering",
+    organization: "Shoubra Faculty of Engineering",
     duration: "Feb 2024 – Present",
     details: [
-      "Taught HTML, CSS, and JavaScript to students in workshops.",
-      "Helped students build responsive websites and projects.",
-      "Provided mentorship and solved coding challenges.",
+      "Taught HTML, CSS, and JavaScript to engineering students in structured workshops.",
+      "Mentored students in building responsive websites and solving technical problems.",
+      "Conducted code reviews and guided students through best programming practices.",
+    ],
+  },
+  {
+    role: "ICPC Competitive Programmer",
+    organization: "Shoubra Faculty of Engineering ICPC Community",
+    duration: "2022 – 2024",
+    details: [
+      "Trained in advanced Data Structures and Algorithms (C++ / Python) under time pressure.",
+      "Competed in regional algorithmic contests and solved complex computational problems.",
     ],
   },
   {
@@ -76,48 +102,8 @@ export const experiences = [
     organization: "National Telecommunication Institute (NTI)",
     duration: "Aug 2025 – Sep 2025",
     details: [
-      "Studied telecommunications fundamentals with a focus on 2G and 3G technologies.",
-      "Learned about GSM and UMTS network architecture, including HLR, VLR, SGSN, GGSN, and Node B.",
-      "Gained knowledge of signaling, mobility management, and security mechanisms in cellular networks.",
-    ],
-  },
-  {
-    role: "React Development Trainee",
-    organization: "Information Technology Institute (ITI)",
-    duration: "Jul 2025 – Aug 2025",
-    details: [
-      "Completed training in React and front-end development.",
-      "Built responsive web applications using React, JavaScript, HTML, and CSS.",
-      "Practiced component-based design, state management, and API integration.",
-    ],
-  },
-  {
-    role: "Data Analysis Trainee",
-    organization: "Self/Workshops & Projects",
-    duration: "Jun 2025 – Aug 2025",
-    details: [
-      "Gained hands-on experience in data cleaning, analysis, and visualization using Python and Pandas.",
-      "Worked with SQL and Power BI to generate business insights from sales datasets.",
-      "Developed interactive dashboards to track KPIs such as sales, profit, and customer segmentation.",
-    ],
-  },
-
-  {
-    role: "Trainer",
-    organization: "Hawi Talent (5G & Cloud Computing, AI, Web Development)",
-    duration: "2023 – 2024",
-    details: [
-      "Conducted training sessions on 5G, cloud computing, and AI fundamentals.",
-      "Guided trainees through hands-on projects and practical exercises.",
-    ],
-  },
-  {
-    role: "Team Member",
-    organization: "Shoubra Creator Team (RC Car Project)",
-    duration: "2022 – 2023",
-    details: [
-      "Collaborated on building an RC car for a student activity.",
-      "Worked on electronics and programming integration.",
+      "Studied 2G/3G mobile communications, GSM/UMTS architecture, signaling protocols, and mobility management (Scored 99%).",
+      "Gained hands-on knowledge in wireless network protocols and security mechanisms.",
     ],
   },
 ];
@@ -126,110 +112,148 @@ export const experiences = [
 export const services = [
   {
     id: 1,
-    title: "Web Development",
-    icon: "🌐",
+    title: "Digital IC & RTL Design",
+    icon: "⚡",
     description:
-      "Build responsive, scalable, and secure full-stack web applications using .NET, React, and SQL with API integration.",
+      "Design synthesizable RTL architectures in Verilog HDL & VHDL, including FSMs, multi-clock systems, FIFOs, ALUs, UARTs, and custom digital hardware blocks.",
   },
   {
     id: 2,
-    title: "Front-End Development",
-    icon: "🎨",
+    title: "RTL Verification & EDA Tools",
+    icon: "🔬",
     description:
-      "Design and develop modern, interactive, and mobile-friendly user interfaces using React, Tailwind CSS, and JavaScript.",
+      "Build self-checking testbenches in ModelSim/Questa, perform Lint/CDC/RDC analysis with SpyGlass, logic synthesis in Design Compiler, and formal verification in Formality.",
   },
   {
     id: 3,
-    title: "Back-End Development",
-    icon: "⚙️",
+    title: "Full-Stack Web Development",
+    icon: "🌐",
     description:
-      "Develop robust back-end systems using .NET, build RESTful APIs, handle authentication, and manage databases efficiently.",
+      "Build high-performance web applications using React, Vite, Tailwind CSS on the frontend with robust ASP.NET Core & C# backend services.",
   },
   {
     id: 4,
-    title: "API Integration",
-    icon: "🔗",
+    title: "Embedded Systems & Firmware",
+    icon: "🔌",
     description:
-      "Integrate third-party APIs and build custom APIs to connect front-end applications with back-end services seamlessly.",
+      "Develop embedded firmware in C for 8051 and microcontrollers, implementing UART/SPI protocols, sensor interfacing, and hardware peripherals.",
   },
   {
     id: 5,
-    title: "Database Design",
-    icon: "🗄️",
+    title: "RESTful API & Database Architecture",
+    icon: "⚙️",
     description:
-      "Design and manage relational databases using SQL, ensuring optimized queries, data integrity, and scalability.",
+      "Architect secure REST APIs with JWT authentication, relational database modeling in SQL Server, EF Core, and optimized query execution.",
   },
   {
-    id: 7,
-    title: "UI/UX Implementation",
-    icon: "✨",
-    description:
-      "Transform UI/UX designs into clean, responsive, and user-friendly web interfaces with attention to performance and usability.",
-  },
-  {
-    id: 8,
-    title: "Training & Mentorship",
+    id: 6,
+    title: "Technical Training & Mentorship",
     icon: "📚",
     description:
-      "Provide training in HTML, CSS, JavaScript, React, and .NET, guiding beginners and students through hands-on projects.",
+      "Deliver hands-on instruction in digital logic, programming (C++, C#, JS, Verilog), and web development for university students and engineers.",
   },
 ];
+
 /* =========== Skills ===========  */
 export const skills = [
-  // Programming Languages
-  { name: "Python", icon: "fa-brands fa-python" },
-  { name: "C++", icon: "devicon-cplusplus-plain" },
-  { name: "C#", icon: "devicon-csharp-plain" },
-  { name: "JavaScript", icon: "fa-brands fa-js" },
-  { name: "SQL", icon: "fas fa-database" },
+  // HDL & Digital IC Design
+  { name: "Verilog HDL", icon: "devicon-embeddedc-plain", category: "Digital IC & RTL" },
+  { name: "VHDL", icon: "fa-solid fa-microchip", category: "Digital IC & RTL" },
+  { name: "Synopsys Design Compiler", icon: "fa-solid fa-gears", category: "Digital IC & RTL" },
+  { name: "SpyGlass (Lint/CDC/RDC)", icon: "fa-solid fa-shield-halved", category: "Digital IC & RTL" },
+  { name: "Formality (Equivalence)", icon: "fa-solid fa-code-compare", category: "Digital IC & RTL" },
+  { name: "ModelSim / QuestaSim", icon: "fa-solid fa-wave-square", category: "Digital IC & RTL" },
+  { name: "Static Timing Analysis (STA)", icon: "fa-solid fa-stopwatch", category: "Digital IC & RTL" },
+  { name: "Vivado & FPGA", icon: "fa-solid fa-server", category: "Digital IC & RTL" },
 
-  // Frameworks & Libraries
-  { name: "React", icon: "fa-brands fa-react" },
-  // { name: "ASP.NET MVC", percentage: 80, icon: "devicon-dotnetcore-plain" },
-  // { name: "Entity Framework Core", percentage: 75, icon: "fas fa-database" },
-  // { name: "LINQ", percentage: 70, icon: "fa-solid fa-code" },
+  // Programming & Software
+  { name: "TypeScript", icon: "devicon-typescript-plain", category: "Programming" },
+  { name: "C++", icon: "devicon-cplusplus-plain", category: "Programming" },
+  { name: "C# / .NET", icon: "devicon-csharp-plain", category: "Programming" },
+  { name: "C (Embedded)", icon: "devicon-c-plain", category: "Programming" },
+  { name: "Python", icon: "fa-brands fa-python", category: "Programming" },
+  { name: "JavaScript", icon: "fa-brands fa-js", category: "Programming" },
+  { name: "SQL", icon: "fas fa-database", category: "Programming" },
+  { name: "TCL Scripting", icon: "fa-solid fa-terminal", category: "Programming" },
 
-  // Web Technologies
-  { name: "HTML", icon: "fa-brands fa-html5" },
-  { name: "CSS", icon: "fa-brands fa-css3-alt" },
-  { name: "APIs", icon: "fa-solid fa-plug" },
-  { name: "PHP", icon: "fa-brands fa-php" },
-  // { name: "Angular (Basics)", percentage: 60, icon: "fa-brands fa-angular" },
+  // Web & Backend Frameworks
+  { name: "React", icon: "fa-brands fa-react", category: "Web & Backend" },
+  { name: "ASP.NET Core", icon: "devicon-dotnetcore-plain", category: "Web & Backend" },
+  { name: "Tailwind CSS", icon: "devicon-tailwindcss-plain", category: "Web & Backend" },
+  { name: "Zustand & TanStack", icon: "fa-solid fa-layer-group", category: "Web & Backend" },
+  { name: "SQL Server", icon: "devicon-microsoftsqlserver-plain", category: "Web & Backend" },
+  { name: "REST APIs & JWT", icon: "fa-solid fa-plug", category: "Web & Backend" },
 
-  // Databases
-  // { name: "MongoDB", percentage: 75, icon: "devicon-mongodb-plain" },
-  // { name: "MySQL", percentage: 70, icon: "devicon-mysql-plain" },
-  {
-    name: "SQL Server",
-    icon: "devicon-microsoftsqlserver-plain",
-  },
-
-  // Tools
-  { name: "Git & GitHub", icon: "fa-brands fa-github" },
-  // { name: "Linux", percentage: 65, icon: "fa-brands fa-linux" },
-  { name: "Visual Studio", icon: "devicon-visualstudio-plain" },
-  { name: "VS Code", icon: "devicon-vscode-plain" },
-  // { name: "PyCharm", percentage: 75, icon: "devicon-pycharm-plain" },
-  { name: "Figma", icon: "fa-brands fa-figma" },
-  // { name: "Adobe XD", percentage: 80, icon: "devicon-xd-plain" },
-
-  // Concepts
-  // { name: "Authentication & Authorization", percentage: 80, icon: "fa-solid fa-lock" },
-  // { name: "State Management", percentage: 75, icon: "fa-solid fa-diagram-project" },
-  {
-    name: "Routing & Protected Routes",
-    icon: "fa-solid fa-route",
-  },
-  // { name: "Data Structures & Algorithms", percentage: 70, icon: "fa-solid fa-sitemap" },
-  {
-    name: "Object-Oriented Programming (OOP)",
-    icon: "fa-solid fa-cubes",
-  },
-  // { name: "Cloud Computing (5G & Cloud Basics)", percentage: 65, icon: "fa-solid fa-cloud" },
+  // Hardware & Tools
+  { name: "8051 Microcontroller", icon: "fa-solid fa-microchip", category: "Tools & Hardware" },
+  { name: "Cryptography (ZKP/RSA)", icon: "fa-solid fa-key", category: "Tools & Hardware" },
+  { name: "Docker & CI/CD", icon: "devicon-docker-plain", category: "Tools & Hardware" },
+  { name: "MATLAB", icon: "devicon-matlab-plain", category: "Tools & Hardware" },
+  { name: "Git & GitHub", icon: "fa-brands fa-github", category: "Tools & Hardware" },
+  { name: "Linux", icon: "fa-brands fa-linux", category: "Tools & Hardware" },
+  { name: "VS Code & Visual Studio", icon: "devicon-visualstudio-plain", category: "Tools & Hardware" },
 ];
 
 /* =========== Certifications ===========  */
 export const certifications = [
+  {
+    id: 14,
+    title: "Digital System Design using Verilog HDL",
+    issuer: "Verilog HDL Certification",
+    year: "2026",
+    credentialId: "21U5YDGcWC",
+    duration: "6 Hours, 51 Minutes",
+    completionDate: "03/05/2026",
+    link: "https://drive.google.com/file/d/1IvVeXbzjwm_YrBRYG0__CvY4ssp_OEc_/view?usp=sharing",
+    description:
+      "Comprehensive certification in RTL design, simulation, testbench architecture, and synthesis workflows in Verilog HDL. Completed on 03/05/2026 (Duration: 6 Hours, 51 Minutes · Credential ID: 21U5YDGcWC).",
+    skills: ["Verilog HDL", "RTL Design", "Simulation", "Testbench", "Digital Logic"],
+    image: "/assets/maharatic-digital.png",
+  },
+  {
+    id: 11,
+    title: "Mobile Communication Networks (2G & 3G) - 99% Score",
+    issuer: "National Telecommunications Institute (NTI)",
+    year: "2025",
+    link: "https://drive.google.com/file/d/1MYAhdnl2VKToo1-sAyuCTwYXtCWHEpp0/view?usp=sharing",
+    description:
+      "Completed 72-hour intensive training on GSM/UMTS mobile network architecture, signaling protocols, RF, mobility management, and security mechanisms.",
+    skills: ["Wireless Comm", "GSM", "3G UMTS", "RF Engineering", "Signaling"],
+    image: "/assets/NTI_MTCN.jpg",
+  },
+  {
+    id: 13,
+    title: "Full-Stack .NET Web Developer",
+    issuer: "Digital Egypt Pioneers Initiative (DEPI)",
+    year: "2026",
+    link: "https://drive.google.com/file/d/1j8eZ8ZWneSrI8BYFnhmbPHlgvRMyyHKT/view?usp=sharing",
+    description:
+      "Comprehensive DEPI training as a Full-Stack .NET Web Developer, covering frontend React, backend ASP.NET Core, JWT authentication, and database-driven enterprise applications.",
+    skills: ["DotNet", "ASP.NET Core", "React", "SQL Server", "JWT", "REST APIs"],
+    image: "/assets/DEPI.jpg",
+  },
+  {
+    id: 12,
+    title: "GDG on Campus Competition - Unix Smart Campus Project",
+    issuer: "GDG on Campus Benha University SB",
+    year: "2025",
+    link: "https://drive.google.com/file/d/1QdpRPFrIgHUWG_KLXRzBfWHEUJAh4XSo/view?usp=sharing",
+    description:
+      "Awarded for developing the Unix Smart Campus project, an integrated full-stack solution improving university operations and student workflows.",
+    skills: ["React", "ASP.NET", "SQL Server", "JWT", "REST APIs"],
+    image: "/assets/Unix_GDG.jpeg",
+  },
+  {
+    id: 2,
+    title: "Front-End Development Training",
+    issuer: "ITI (Information Technology Institute)",
+    year: "2025",
+    link: "",
+    description:
+      "Intensive front-end training focused on modern frameworks, state management, and advanced web development practices.",
+    skills: ["React.js", "JavaScript", "Routing", "State Management", "API Integration"],
+    image: "/assets/ITI_Certification_React.jpg",
+  },
   {
     id: 1,
     title: "JavaScript Certificate",
@@ -237,204 +261,153 @@ export const certifications = [
     year: "2024",
     link: "https://drive.google.com/file/d/1dW_0IB0zs43s18eem2gAo7Hnxecrs2Kh/view?usp=drivesdk",
     description:
-      "Covered core JavaScript concepts including variables, functions, DOM manipulation, events, and ES6 features.",
+      "Covered core JavaScript concepts including DOM manipulation, events, asynchronous programming, and ES6+ features.",
     skills: ["JavaScript", "DOM Manipulation", "ES6+", "Problem Solving"],
     image: "/assets/JSMahartecCR.png",
   },
   {
-    id: 2,
-    title: "Front-End Development Training",
-    issuer: "ITI (Information Technology Institute)",
-    year: 2025,
-    link: "",
-    description:
-      "Intensive front-end training focused on modern frameworks and advanced web development practices.",
-    skills: [
-      "HTML5",
-      "CSS3",
-      "JavaScript (ES6+)",
-      "React.js",
-      "Routing",
-      "State Management",
-      "Authentication",
-      "API Integration",
-    ],
-    image: "/assets/ITI_Certification_React.jpg",
-  },
-  {
-    id: 3,
-    title: "Systel",
-    issuer: "Systel Telecom",
-    year: 2024,
-    link: "https://drive.google.com/file/d/1Kg8IBURz_8kwNmjWF-lj0Vf8Ix5mnjWO/view?usp=sharing", // optional: add certificate URL if you have one
-    description:
-      "Completed a 4-week summer training covering telecommunications, public safety communication, microwave & broadband, fiber optics, CCTV, and professional skills (communication, leadership, freelancing).",
-    skills: [
-      "Telecommunications",
-      "Public Safety Communication",
-      "Microwave Communication",
-      "Fiber Optics",
-      "CCTV",
-      "Antennas",
-      "Two-Way Radio",
-    ],
-    image: "/assets/SystelCR.png",
-  },
-  {
-    id: 4,
-    title: "5G Training",
-    issuer: "Hawi Talent",
-    year: 2024,
-    link: "https://drive.google.com/file/d/1PJaqnkM4w401N4EXTIv5fKOwVhXyqSzC/view?usp=sharing",
-    description:
-      "Completed training focused on next-generation mobile networks, covering the fundamentals and applications of 5G technology.",
-    skills: [
-      "5G Networks",
-      "Next-Generation Networks",
-      "Wireless Communication",
-      "Networking Basics",
-    ],
-    image: "/assets/5GCR.png",
-  },
-  {
-    id: 5,
-    title: "Cloud Computing Training",
-    issuer: "Hawi Talent",
-    year: 2024,
-    link: "https://drive.google.com/file/d/1Hg0JX4lGyMq32xtjVMKIycyQYz7Ypq-I/view?usp=sharing",
-    description:
-      "Completed training on cloud solutions, virtualization, and fundamental concepts in cloud computing.",
-    skills: [
-      "Cloud Computing",
-      "Virtualization",
-      "Networking Basics",
-      "Cloud Solutions",
-    ],
-    image: "/assets/CloudCR.png",
-  },
-
-  {
-    id: 6,
-    title: "Data Analytics ",
-    issuer: "Data Pill",
-    year: "2025",
-    link: "https://drive.google.com/file/d/1GLJIN3t6E9cUzChAEsPGMXbFyFehMoZo/view?usp=sharing",
-    description:
-      "Covered core JavaScript concepts including variables, functions, DOM manipulation, events, and ES6 features.",
-    skills: ["SQL", "SSIS", "SSMS", "PowerBI"],
-    image: "/assets/DataCR.png",
-  },
-  {
-    id: 7,
-    title: "ITIDA Gigs Program",
-    issuer: "EYouth",
-    year: 2025,
-    link: "https://drive.google.com/file/d/1ET85jSiAkw5DO_ZtNG1ogBySWeiu3VL3/view?usp=drive_link",
-    description:
-      "Intensive front-end training focused on modern frameworks and advanced web development practices.",
-    skills: ["Freelancing"],
-    image: "/assets/ITIDACR.png",
-  },
-  {
-    id: 8,
-    title: "JavaScript ",
-    issuer: "Udemy",
-    year: 2025,
-    link: "https://drive.google.com/file/d/1Ky5vF_D0yhOXoaOl2UHJO8lJpAi3PTtv/view?usp=drivesdk",
-    description:
-      "Hands-on training in backend and full-stack development using Microsoft technologies.",
-    skills: ["JavaScript#"],
-    image: "/assets/JSUdemyCR.png",
-  },
-  {
     id: 9,
     title: "Web Development Instructor",
-    issuer: "(MSP)",
-    year: 2024,
+    issuer: "MSP Student Activity",
+    year: "2024",
     link: "https://drive.google.com/file/d/1N4IK0fOk4jwqj-VbHTvEryhcJEr8F8ZP/view?usp=sharing",
     description:
-    "Recognized for delivering training sessions in web development, covering HTML, CSS, and JavaScript. Focused on teaching fundamentals and guiding students in building responsive websites.",
+      "Recognized for delivering training sessions in web development, covering HTML, CSS, and JavaScript fundamentals.",
     skills: ["HTML", "CSS", "JavaScript", "Teaching", "Mentorship"],
     image: "/assets/WebHead.png",
   },
   {
-  id: 10, // increment as needed
-  title: "Data Analysis Certification",
-  issuer: "RiskRice Team",
-  year: "2025", // or the correct year
-  link: "https://drive.google.com/file/d/1rEjDjBNwXsISd3m0ssiQaepRYc5y7NbC/view?usp=sharing", // replace with actual link if available
-  description:
-    "Completed a practical Data Analysis program covering data cleaning, exploratory data analysis, dashboards, and reporting using tools like Excel and Power BI.",
-  skills: ["Data Analysis", "Excel", "Power BI", "Reporting", "Data Visualization"],
-  image: "/assets/RiskRice.png", // replace with actual image if you have one
-},
-{
-  id: 11,
-  title: "Mobile Communication Networks (Level 1)",
-  issuer: "National Telecommunications Institute (NTI)",
-  year: 2025,
-  link: "https://drive.google.com/file/d/1MYAhdnl2VKToo1-sAyuCTwYXtCWHEpp0/view?usp=sharing", // add Google Drive link when available
-  description:
-    "Completed a 60-hour training program covering mobile communication fundamentals and practical operation scenarios, including mobile network architectures, RF concepts, signaling protocols, mobility management, and security mechanisms across 1G to 5G networks. The program also included business and professional skills development.",
-  skills: [
-    "Mobile Communication Networks",
-    "Wireless Communication",
-    "RF Engineering",
-    "GSM",
-    "3G",
-    "4G LTE",
-    "5G",
-    "Network Architecture",
-    "Signaling Protocols",
-    "Mobility Management",
-    "Network Security",
-  ],
-  image: "/assets/NTI_MTCN.jpg", // update with actual image name
-},
-{
-  id: 12,
-  title: "GDG on Campus Competition - Unix Smart Campus Project",
-  issuer: "GDG on Campus Benha University SB",
-  year: 2025,
-  link: "https://drive.google.com/file/d/1QdpRPFrIgHUWG_KLXRzBfWHEUJAh4XSo/view?usp=sharing",
-  description:
-    "Recognized for participating in the GDG on Campus competition through the Unix Smart Campus project, a full-stack solution focused on improving campus operations and student services.",
-  skills: [
-    "UnixProject",
-    "FullStackDeveloper",
-    "React",
-    "ASP.NET",
-    "SQL Server",
-    "JWT",
-    "REST APIs",
-    "Team Collaboration",
-  ],
-  image: "/assets/Unix_GDG.jpeg",
-},
-{
-  id: 13,
-  title: "Full-Stack .NET Web Developer",
-  issuer: "Digital Egypt Pioneers Initiative (DEPI)",
-  year: 2026,
-  link: "https://drive.google.com/file/d/1j8eZ8ZWneSrI8BYFnhmbPHlgvRMyyHKT/view?usp=sharing",
-  description:
-    "Completed DEPI training as a Full-Stack .NET Web Developer, covering frontend and backend development, secure authentication, API design, and database-driven enterprise applications.",
-  skills: [
-    "FullStackDeveloper",
-    "DotNet",
-    "ASP.NET Core",
-    "React",
-    "SQL Server",
-    "JWT Authentication",
-    "REST APIs",
-  ],
-  image: "/assets/DEPI.jpg",
-}
-
+    id: 3,
+    title: "Telecommunications & Comm Systems",
+    issuer: "Systel Telecom & ITIDA",
+    year: "2024",
+    link: "https://drive.google.com/file/d/1Kg8IBURz_8kwNmjWF-lj0Vf8Ix5mnjWO/view?usp=sharing",
+    description:
+      "Practical summer training covering modern telecommunication systems, networking protocols, and signal transmission.",
+    skills: ["Telecommunications", "Wireless", "Networking"],
+    image: "/assets/SystelCR.png",
+  },
 ];
 
 /* =========== Projects ===========  */
 export const projects = [
+  {
+    id: 109,
+    title: "Azkar Platform — Full-Stack Islamic Web Application",
+    description:
+      "A modern, full-featured Islamic web platform engineered with Modular Clean Architecture and Domain-Driven Design (DDD). Features .NET 10 / ASP.NET Core backend with CQRS (MediatR), EF Core, SQL Server, JWT Role-Based Auth, and FluentValidation, alongside a React 19 + TypeScript + Vite frontend with TanStack Query. Includes Daily Adhkar with smart counters, Prophetic Biography (Seerah Timeline) for Makkah & Madinah eras, Community Q&A with verified scholar answers, Digital Tasbeeh, Kids Zone with moral quizzes, and a comprehensive Admin Management Portal.",
+    date: "February 2026",
+    duration: "2 months",
+    tags: [
+      ".NET 10",
+      "ASP.NET Core",
+      "React 19",
+      "TypeScript",
+      "Clean Architecture",
+      "CQRS / MediatR",
+      "SQL Server",
+      "TanStack Query",
+      "JWT Auth",
+      "Full-Stack",
+    ],
+    image: "/assets/Azkar.png",
+    links: {
+      demo: "https://azkar-webapp.vercel.app/",
+      github: "https://github.com/nadaashraf25003/Azkar",
+    },
+  },
+  {
+    id: 101,
+    title: "Low-Power Multi-Clock UART Digital System (RTL-to-GDS)",
+    description:
+      "A complete ASIC digital system implementing a UART-controlled architecture performing register-file read/write and ALU processing. Engineered with asynchronous FIFO for clock-domain crossing, clock gating, and power optimization. Carried from Verilog RTL through Synopsys Design Compiler synthesis, SpyGlass Lint/CDC/RDC, Formality equivalence checking, and physical implementation to GDSII.",
+    date: "August 2026",
+    duration: "3 months",
+    tags: ["Verilog HDL", "Design Compiler", "SpyGlass", "Formality", "ASIC Flow", "RTL-to-GDS", "Digital IC"],
+    image: "",
+    links: {
+      demo: "",
+      github: "",
+    },
+  },
+  {
+    id: 102,
+    title: "Multi-Mode Hardware Arbiter (VHDL & Vivado)",
+    description:
+      "A configurable hardware arbiter architecture supporting both Round-Robin and FIFO arbitration modes with an integrated Fairness Control Mechanism to prevent starvation and optimize resource allocation. Features Request Unit, FIFO Queue, FSM Control Unit, Fairness Unit, Grant Generation Logic, priority override, and dynamic masking. Achieved 100% functional verification in Xilinx Vivado.",
+    date: "May 2026",
+    duration: "1 month",
+    tags: ["VHDL", "Digital IC", "RTL Design", "FSM", "Vivado", "Hardware Arbiter", "Basys 3"],
+    image: "/assets/Multi-Mode-Arbiter .png",
+    links: {
+      demo: "",
+      github: "https://github.com/nadaashraf25003/Eng_projects/tree/main/Third_Year/Electronic%20Circuits",
+    },
+  },
+  {
+    id: 107,
+    title: "Pathly - AI-Powered Career Acceleration Platform",
+    description:
+      "An AI-powered career acceleration platform designed specifically for fresh graduates and entry-level job seekers. As a Frontend Engineer, designed and developed the Landing Page, Employee Jobs & Opportunities section, interactive CV Builder, Protected Routes & access control, and Applicants management with state-of-the-art UI/UX.",
+    date: "February 2026",
+    duration: "3 months",
+    tags: ["React", "TypeScript", "Tailwind CSS", "Vite", "shadcn/ui", "TanStack Query", "Zustand", "Zod"],
+    image: "/assets/pathly.png",
+    links: {
+      demo: "",
+      github: "https://github.com/alqadhy/Pathly",
+    },
+  },
+  {
+    id: 108,
+    title: "Zero-Knowledge Proof (ZKP) & Cryptographic Platform",
+    description:
+      "A full-stack 4-module cryptographic ecosystem and security platform featuring: (1) ZKP-SRP Authentication (SRP-6a zero credential transmission), (2) Digital Trust (RSA-2048 & RSA-PSS signatures), (3) Blockchain (ECDSA NIST P-256 wallet, AES-256-GCM encrypted transactions, PoW distributed ledger), and (4) Governance (auditable e-voting). Fully containerized with Docker & automated via GitHub Actions CI/CD.",
+    date: "January 2026",
+    duration: "2 months",
+    tags: ["Python", "Zero-Knowledge Proof", "SRP-6a", "RSA-PSS", "ECDSA", "Blockchain", "Docker", "CI/CD"],
+    image: "/assets/ZKP.png",
+    links: {
+      demo: "",
+      github: "https://github.com/nadaashraf25003/ZKP",
+    },
+  },
+  // {
+  //   id: 103,
+  //   title: "AES-128 Encryption Core (CTR Mode)",
+  //   description:
+  //     "Designed an AES-128 RTL datapath in CTR mode (key expansion, SubBytes, ShiftRows, MixColumns, AddRoundKey) for parallel high-throughput cryptographic hardware. Verified with a self-checking testbench and waveform captures in ModelSim.",
+  //   date: "April 2026",
+  //   duration: "1 month",
+  //   tags: ["Verilog HDL", "ModelSim", "Cryptography", "RTL Verification", "Digital IC"],
+  //   image: "/assets/CloudCR.png",
+  //   links: {
+  //     demo: "",
+  //     github: "https://github.com/nadaashraf25003",
+  //   },
+  // },
+  {
+    id: 104,
+    title: "32-bit Single-Cycle Processor (CPU Architecture)",
+    description:
+      "A 32-bit single-cycle processor architecture supporting arithmetic (ADD, SUB, SLT), logic (AND, OR, NOR, NAND), memory (LW, SW), conditional branching (BEQ, BNE), and jump (JUMP) instructions. Engineered all datapath and control components from scratch: Program Counter (PC), Instruction & Data Memories, Control Unit, 32×32-bit Register File, ALU with ALU Control, Sign-Extend Unit, Adders, and Multiplexers. Verified single-cycle instruction fetch, decode, execute, memory access, and write-back in simulation.",
+    date: "March 2026",
+    duration: "1.5 months",
+    tags: [
+      "Verilog HDL",
+      "CPU Architecture",
+      "Computer Organization",
+      "ALU & Datapath",
+      "ModelSim",
+      "Digital IC",
+    ],
+    image: "/assets/32-bit Single-Cycle Processor.png",
+    links: {
+      demo: "",
+      github:
+        "https://github.com/nadaashraf25003/Eng_projects/tree/main/Second_Year/Computer_Organization/CPU%20Architecture",
+    },
+  },
   {
     id: 13,
     title: "Appsales ERP System",
@@ -442,7 +415,7 @@ export const projects = [
       "A full-stack ERP system that streamlines sales tracking, customer and branch management, financial calculations, reporting, and secure role-based workflows.",
     date: "January 2026",
     duration: "1 month",
-    tags: ["React (Vite)", "ASP.NET", ".NET REST APIs", "SQL Server", "JWT"],
+    tags: ["React", "ASP.NET", ".NET REST APIs", "SQL Server", "JWT"],
     image: "/assets/appsales.jpg",
     links: {
       demo: "https://appsales-one.vercel.app/",
@@ -450,19 +423,27 @@ export const projects = [
     },
   },
   {
+    id: 12,
+    title: "Unix - Smart Campus System",
+    description:
+      "A team-built Smart Campus platform for the GDG competition that streamlines university operations with schedule and exam tracking, real-time notifications, campus navigation, and admin management.",
+    date: "February 2026",
+    duration: "1 month",
+    tags: ["React", "ASP.NET", "C#", "SQL Server", "JWT"],
+    image: "/assets/unix.jpg",
+    links: {
+      demo: "https://unix-banha.vercel.app/",
+      github: "https://github.com/nadaashraf25003/Unix",
+    },
+  },
+  {
     id: 14,
     title: "Learnify - Learning Management System (LMS)",
     description:
-      "A full-stack LMS built during DEPI that delivers role-based dashboards, enrollment and progress tracking, course and quiz management, certificates, and admin analytics in a modern learning environment.",
-    date: "Jun 2025 - Dec 2025",
+      "A full-stack LMS built during DEPI delivering role-based dashboards, enrollment, course and quiz management, certificates, and admin analytics.",
+    date: "Dec 2025",
     duration: "7 months",
-    tags: [
-      "ASP.NET Core",
-      "React (Vite + TypeScript)",
-      "SQL Server",
-      "JWT Authentication",
-      "REST APIs",
-    ],
+    tags: ["ASP.NET Core", "React", "SQL Server", "JWT", "REST APIs"],
     image: "/assets/learnify.jpg",
     links: {
       demo: "https://learnify-lms-depi.vercel.app/",
@@ -470,14 +451,42 @@ export const projects = [
     },
   },
   {
+    id: 105,
+    title: "8051 Bluetooth Home Automation System",
+    description:
+      "Wireless Fan/Light/TV embedded control via Bluetooth UART (9600 baud) with 4-bit LCD status feedback, using bitwise masking to share Port 2 between LCD and relays.",
+    date: "December 2025",
+    duration: "3 weeks",
+    tags: ["8051", "Embedded C", "UART", "HC-05", "Hardware"],
+    image: "/assets/Protues.jpg",
+    links: {
+      demo: "",
+      github: "https://github.com/nadaashraf25003/Eng_projects/tree/main/Third_Year/Embedded",
+    },
+  },
+  {
+    id: 106,
+    title: "HDLC Protocol Simulation",
+    description:
+      "Simulated HDLC data-link protocol including piggybacking, CRC-8 error detection, bit stuffing, and Go-Back-N ARQ over a noisy channel in MATLAB.",
+    date: "November 2025",
+    duration: "3 weeks",
+    tags: ["MATLAB", "Telecommunications", "CRC-8", "Hardware"],
+    image: "/assets/HDLC.png",
+    links: {
+      demo: "",
+      github: "https://github.com/nadaashraf25003/Eng_projects/tree/main/Third_Year/%20Digital%20%26%20Wireless%20Communication/Part_1",
+    },
+  },
+  {
     id: 1,
-    title: "SkilledBridge Platform",
+    title: "SkilledBridge Freelancing Platform",
     description:
       "A full-featured freelancing platform built with React. Includes authentication, protected routes, job posting & applications, and state management using Context API.",
     date: "August 2025",
-    duration: "1 months",
+    duration: "1 month",
     tags: ["React", "Context API", "Authentication", "REST API"],
-    image: "/assets/SkilledPR.png", // replace with your project screenshot
+    image: "/assets/SkilledPR.png",
     links: {
       demo: "https://skilled-bridge-platform.vercel.app/",
       github: "https://github.com/nadaashraf25003/SkilledBridge_Platform",
@@ -509,137 +518,6 @@ export const projects = [
     links: {
       demo: "https://gpa-calculator-five-sage.vercel.app/",
       github: "https://github.com/nadaashraf25003/GPA_Calculator",
-    },
-  },
-  {
-    id: 4,
-    title: "Image Editor",
-    description:
-      "A browser-based image editing tool with filters (brightness, contrast, saturation), rotation, flip, upload, and download functionality.",
-    date: "March 2025",
-    duration: "3 weeks",
-    tags: ["HTML", "CSS", "JavaScript"],
-    image: "/assets/ImagPR.png",
-    links: {
-      demo: "https://image-editor-xi-swart.vercel.app/",
-      github: "https://github.com/nadaashraf25003/Image_Editor",
-    },
-  },
-  {
-    id: 5,
-    title: "Course Website",
-    description:
-      "A multi-page responsive course website including start, enroll, learning, review, and contact pages.",
-    date: "February 2024",
-    duration: "1 month",
-    tags: ["HTML", "CSS", "JavaScript"],
-    image: "/assets/CoursePR.png",
-    links: {
-      demo: "https://nadaashraf25003.github.io/Courses_website/",
-      github: "https://github.com/nadaashraf25003/Courses_website",
-    },
-  },
-  {
-    id: 6,
-    title: "Coffee Shop Website",
-    description:
-      "A responsive coffee shop website featuring product listings, order forms, and a modern UI/UX design for a smooth customer experience.",
-    date: "December 2024",
-    duration: "2 weeks",
-    tags: ["HTML", "CSS", "JavaScript", "PHP", "PHPMailer"],
-    image: "/assets/CoffPR.png",
-    links: {
-      demo: "https://drive.google.com/file/d/1fMdt5QPkKAZLwoTo_BhcGNek3zGS8Ktr/view?usp=sharing",
-      github: "https://github.com/nadaashraf25003/Coffee-_Shop",
-    },
-  },
-
-  {
-    id: 7,
-    title: "Recipes API",
-    description:
-      "A RESTful API providing recipe data, supporting CRUD operations, search, and filtering for food applications or websites.",
-    date: "July 2025",
-    duration: "2 weeks",
-    tags: ["JavaScript", "React", "API"],
-    image: "/assets/RecipPR.png",
-    links: {
-      demo: "https://recipe-api-react-fawn.vercel.app/",
-      github: "https://github.com/nadaashraf25003/Recipe_API_React",
-    },
-  },
-
-  {
-    id: 8,
-    title: "Library Management System",
-    description:
-      "A web-based library system allowing book management, borrowing/return tracking, and member registration with admin and user roles.",
-    date: "July 2025",
-    duration: "3 weeks",
-    tags: ["HTML", "CSS", "JavaScript"],
-    image: "/assets/LibraryPR.png",
-    links: {
-      demo: "https://nadaashraf25003.github.io/Library/",
-      github: "https://github.com/nadaashraf25003/Library",
-    },
-  },
-
-  {
-    id: 9,
-    title: "MSP Club Website",
-    description:
-      "A website for a student club including events, activities, and membership features with a responsive and interactive design.",
-    date: "September 2024",
-    duration: "2 weeks",
-    tags: ["HTML", "CSS", "JavaScript"],
-    image: "/assets/MSPPR.png",
-    links: {
-      demo: "https://msp2024-2025.vercel.app/",
-      github: "https://github.com/nadaashraf25003/MSP_2024-2025",
-    },
-  },
-
-  {
-    id: 10,
-    title: "Data Analysis Final Project",
-    description:
-      "A comprehensive data analytics project including data cleaning, exploration, visualization, and actionable insights for business decision-making.",
-    date: "August 2025",
-    duration: "1 month",
-    tags: ["SQL", "SSIS", "SSMS", "Power BI"],
-    image: "/assets/DataPR.png",
-    links: {
-      demo: "https://mavenshowcase.com/project/42889",
-      github: "https://github.com/nadaashraf25003/Data-Analytics_Final_Project",
-    },
-  },
-
-  {
-    id: 11,
-    title: "Nove Website with Tailwind",
-    description:
-      "A modern, responsive website built using Tailwind CSS, featuring a clean design, reusable components, and optimized layout for multiple devices.",
-    date: "August 2025",
-    duration: "2 weeks",
-    tags: ["HTML", "Tailwind CSS", "JavaScript"],
-    image: "/assets/NovaPR.png",
-    links: {
-      demo: "https://depi-3.vercel.app/",
-      github: "https://github.com/nadaashraf25003/DEPI_3",
-    },
-  },
-  {
-    id: 12,
-    title: "Unix - Smart Campus System",
-    description:
-      "A team-built Smart Campus platform for the GDG competition that streamlines university operations with schedule and exam tracking, real-time notifications, campus navigation, resource availability, Lost and Found, project monitoring, and admin CRUD management.",
-    date: "February 2026",
-    duration: "1 month",
-    tags: ["React", "ASP.NET", "C#", "SQL Server", "JWT"],
-    image: "/assets/unix.jpg",
-    links: {
-      demo: "https://unix-banha.vercel.app/",
-      github: "https://github.com/nadaashraf25003/Unix",
     },
   },
 ];

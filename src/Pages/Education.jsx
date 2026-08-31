@@ -1,57 +1,68 @@
-// Style
 import "/src/index.css";
-
-// db
 import { education } from "../../db";
 
 function Education() {
   return (
-    <>
-      <div className="cover px-16  items-center  max-md:text-center gap-4 py-[10%] ">
-        <p
-          className="text-5xl font-bold max-md:text-4xl text-OrangeColor mb-10 flex items-end gap-3
-        animate__animated animate__fadeInDown max-md:px-5"
-        >
-          Education
-          <span className="block h-[5px] max-md:hidden w-[70%] bg-PrimSecColor "></span>
-        </p>
-        <div className="relative flex flex-col items-start w-[80%] mx-auto max-md:mx-0 max-md:w-full">
-          {/* Vertical line */}
-          <div className="absolute left-4 top-0 h-full w-[2px] bg-btnColor max-md:hidden"></div>
+    <section className="py-16 px-6 sm:px-10 lg:px-12 relative">
+      {/* Section Header */}
+      <div className="flex flex-col mb-12">
+        <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-secondColor dark:text-cyan-400 uppercase mb-2">
+          <span className="w-8 h-[2px] bg-cyan-500"></span>
+          <span>Education & Professional Training</span>
+        </div>
+        <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-textColor">
+          Academic Background
+        </h2>
+      </div>
 
-          {education.map((item) => (
-            <div key={item.id} className="relative flex items-start mb-10">
-              {/* Circle icon */}
-              <div
-                className="absolute -left-0 flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-b from-[#2eadff] via-[#3d83ff] to-[#7e61ff]
-               text-white shadow-md max-md:hidden"
-              >
-                <i className={`${item.icon} text-sm`}></i>
+      <div className="relative max-w-4xl mx-auto">
+        {/* Glowing timeline bar */}
+        <div className="absolute left-4 sm:left-6 top-3 bottom-3 w-[2px] bg-gradient-to-b from-cyan-500 via-blue-500 to-orange-500 opacity-60"></div>
+
+        <div className="space-y-8">
+          {education.map((item, index) => (
+            <div key={item.id} className="relative pl-12 sm:pl-16 group">
+              {/* Timeline Node Icon */}
+              <div className="absolute left-1.5 sm:left-3.5 top-1.5 w-6 h-6 rounded-full bg-slate-900 border-2 border-cyan-400 flex items-center justify-center text-cyan-400 text-xs shadow-glowCyan group-hover:scale-125 transition-transform duration-300">
+                <i className={`${item.icon} text-[10px]`}></i>
               </div>
 
-              {/* Card */}
-              <div
-                className="ml-10 w-full bg-[#0A152F] p-5 rounded-xl shadow-lg hover:scale-[1.02] transition duration-300 
-              border-0 border-l-4 border-OrangeColor max-md:m-0"
-              >
-                <h2 className="bg-gradient-to-r from-[#2eadff] via-[#3d83ff] to-[#7e61ff] bg-clip-text text-transparent font-extrabold text-xl mb-2">
+              {/* Card Container */}
+              <div className="glass-card rounded-2xl p-6 sm:p-7 border border-cardBorder hover:border-cyan-500/40 transition-all duration-300 relative overflow-hidden">
+                {/* Gradient left accent */}
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-cyan-500 to-blue-600"></div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-cyan-500/10 text-secondColor dark:text-cyan-400 border border-cyan-500/20">
+                    <i className="fa-regular fa-calendar-check text-[11px]"></i>
+                    {item.period}
+                  </span>
+
+                  {item.status && (
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-textMuted border border-cardBorder">
+                      {item.status}
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="text-xl sm:text-2xl font-bold font-heading text-textColor mb-1">
                   {item.title}
-                </h2>
-                <h3 className="bg-gradient-to-r from-[#2eadff] via-[#3d83ff] to-[#7e61ff] bg-clip-text text-transparent font-semibold text-lg mb-4">
-                  {item.institution}
                 </h3>
-                <p className="text-white  leading-relaxed">
+
+                <h4 className="text-sm sm:text-base font-semibold text-secondColor dark:text-cyan-400 mb-3 flex items-center gap-2">
+                  <i className="fa-solid fa-building-columns text-xs text-textMuted"></i>
+                  {item.institution}
+                </h4>
+
+                <p className="text-textMuted text-sm sm:text-base leading-relaxed">
                   {item.description}
                 </p>
-                <span className="mt-4 inline-block bg-gradient-to-r from-[#2eadff] via-[#3d83ff] to-[#7e61ff] text-white text-sm px-4 py-1 rounded-md shadow-md">
-                  {item.period}
-                </span>
               </div>
             </div>
           ))}
         </div>
       </div>
-    </>
+    </section>
   );
 }
 

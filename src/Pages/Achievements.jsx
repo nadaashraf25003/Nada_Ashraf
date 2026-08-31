@@ -1,174 +1,179 @@
-// Style
 import "/src/index.css";
-
-// React
 import { useState } from "react";
-
-// db
 import { certifications } from "../../db";
 
 function Achievements() {
-  //  Pagination State
   const [currentPage, setCurrentPage] = useState(1);
   const certificationsPerPage = 3;
 
   const sortedCertifications = [...certifications].sort((a, b) => {
     const yearA = Number(a.year) || 0;
     const yearB = Number(b.year) || 0;
-
-    if (yearB !== yearA) {
-      return yearB - yearA;
-    }
-
+    if (yearB !== yearA) return yearB - yearA;
     return b.id - a.id;
   });
 
-  //  Calculate current projects
+  const totalPages = Math.ceil(sortedCertifications.length / certificationsPerPage);
   const indexOfLast = currentPage * certificationsPerPage;
   const indexOfFirst = indexOfLast - certificationsPerPage;
-  const currentcertifications = sortedCertifications.slice(
-    indexOfFirst,
-    indexOfLast
-  );
-
-  //  Calculate total pages
-  const totalPages = Math.ceil(
-    sortedCertifications.length / certificationsPerPage
-  );
+  const currentCertifications = sortedCertifications.slice(indexOfFirst, indexOfLast);
 
   return (
-    <>
-      <div className="cover px-16 items-center max-md:flex-wrap max-md:text-center gap-4 py-[10%] max-sm:p-10">
-        <p
-          className="text-5xl font-bold max-md:text-4xl text-OrangeColor mb-5 flex items-end gap-3
-        animate__animated animate__fadeInDown max-md:px-5"
-        >
-          Achievements
-          <span className="block h-[5px] max-md:hidden w-[70%] bg-PrimSecColor "></span>
-        </p>
+    <section className="py-16 px-6 sm:px-10 lg:px-12 relative">
+      {/* Section Header */}
+      <div className="flex flex-col mb-12">
+        <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-secondColor dark:text-cyan-400 uppercase mb-2">
+          <span className="w-8 h-[2px] bg-cyan-500"></span>
+          <span>Honors & Certifications</span>
+        </div>
+        <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-textColor">
+          Verified Credentials
+        </h2>
+      </div>
 
-        {/* Render only sliced projects */}
-        <div className="grid grid-cols-3 gap-4 max-lg:grid-cols-2 max-md:grid-cols-1 my-10 justify-items-center ">
-          {currentcertifications.map((certification) => (
-            <div
-              key={certification.id}
-              className="certification_card relative 
-            bg-PrimSecColor rounded-lg shadow-lg overflow-hidden cursor-pointer 
-            hover:scale-[1.02] transition duration-300 ease-in-out text-white p-0  max-sm:w-[100%] max-md:w-[75%] bg-[#0A152F]"
-            >
-              <span className="span1"></span>
-              <div className="card-image h-[250px] max-md:h-[300px]">
+      {/* Certifications Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        {currentCertifications.map((cert) => (
+          <div
+            key={cert.id}
+            className="certification_card glass-card rounded-2xl border border-cardBorder overflow-hidden hover:border-cyan-500/50 hover:shadow-cardHover transition-all duration-300 flex flex-col justify-between group relative"
+          >
+            {/* Verified Badge */}
+            <span className="verified-badge">
+              <i className="fa-solid fa-circle-check text-[11px]"></i>
+              <span>Verified</span>
+            </span>
+
+            <div>
+              {/* Image Preview Container */}
+              <div className="h-48 w-full bg-slate-900 overflow-hidden relative">
                 <img
-                  src={certification.image}
-                  alt={certification.title}
-                  className="w-full h-full object-cover"
+                  src={cert.image}
+                  alt={cert.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent"></div>
               </div>
 
-              <div className="p-5 flex flex-col gap-4">
-                <div className="card-detail ">
-                  <h2 className="bg-gradient-to-r from-[#2eadff] via-[#3d83ff] to-[#7e61ff] bg-clip-text text-transparent font-extrabold text-l mb-2">
-                    {certification.title}
-                  </h2>
-                  <h2 className="text-gray-200 font-extrabold text-sm mb-2">
-                    {certification.issuer}
-                  </h2>
-                  <p className="text-gray-500 text-sm">
-                    {certification.description}
-                  </p>
-                </div>
-                <div className="card-meta">
-                  <span className="bg-OrangeColor px-3 py-1 rounded-md text-white text-sm font-semibold">
-                    <i className="far fa-calendar"></i> {certification.year}
+              {/* Card Body */}
+              <div className="p-6">
+                {/* Issuer & Year */}
+                <div className="flex items-center justify-between text-xs text-textMuted mb-2">
+                  <span className="font-semibold text-secondColor dark:text-cyan-400 flex items-center gap-1.5">
+                    <i className="fa-solid fa-award text-xs"></i>
+                    {cert.issuer}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-medium border border-cardBorder">
+                    {cert.year}
                   </span>
                 </div>
-                <div className="card-tags flex flex-wrap gap-2 ">
-                  {certification.skills.map((skill, index) => (
-                    <span
-                      key={index}
-                      className="card-tag bg-secondColor px-3 py-1 rounded-md text-white text-[12px] font-semibold"
-                    >
-                      {skill}
+
+                {/* Title */}
+                <h3 className="text-lg font-bold font-heading text-textColor mb-2 group-hover:text-secondColor dark:group-hover:text-cyan-400 transition-colors">
+                  {cert.title}
+                </h3>
+
+                {/* Optional Credential ID / Duration Row */}
+                {(cert.credentialId || cert.duration) && (
+                  <div className="flex flex-wrap items-center gap-2 mb-3">
+                    {cert.credentialId && (
+                      <span className="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-cyan-500/10 text-secondColor dark:text-cyan-300 border border-cyan-500/20">
+                        ID: {cert.credentialId}
+                      </span>
+                    )}
+                    {cert.duration && (
+                      <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-textMuted border border-cardBorder">
+                        <i className="fa-regular fa-clock text-[10px] mr-1"></i>
+                        {cert.duration}
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                {/* Description */}
+                <p className="text-textMuted text-xs sm:text-sm leading-relaxed mb-4 line-clamp-3">
+                  {cert.description}
+                </p>
+
+                {/* Skills Tags */}
+                <div className="flex flex-wrap gap-1.5 mb-2">
+                  {cert.skills &&
+                    cert.skills.slice(0, 4).map((skill, index) => (
+                      <span
+                        key={index}
+                        className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-textMuted border border-cardBorder"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  {cert.skills && cert.skills.length > 4 && (
+                    <span className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-textMuted">
+                      +{cert.skills.length - 4}
                     </span>
-                  ))}
-                </div>
-                <div className="card-actions flex justify-center items-center mt-3 max-md:flex-col max-md:items-center ">
-                  <a href={certification.link} target="_blank" rel="noreferrer"  className="w-full">
-                    <button
-                      className="card-btn bg-OrangeColor p-3 rounded-md text-white text-sm font-semibold max-md:mb-5 
-                    hover:bg-orange-600 hover:shadow-lg hover:scale-105 transition duration-300 ease-in-out w-full"
-                    >
-                      <i className="fas fa-external-link-alt"></i> View Certification
-                    </button>
-                  </a>
-                  {/* <a href={certification.link} target="_blank" rel="noreferrer" className="max-md:w-full">
-                    <button
-                      className="card-btn bg-OrangeColor p-3  rounded-md text-white text-sm font-semibold
-                    hover:bg-orange-600 hover:shadow-lg hover:scale-105 transition duration-300 ease-in-out max-md:w-full"
-                    >
-                      <i className="fab fa-github"></i> GitHub
-                    </button>
-                  </a> */}
+                  )}
                 </div>
               </div>
             </div>
-          ))}
-        </div>
 
-        {/*  Pagination */}
-        <div className="flex items-center justify-center border-t border-white/10 px-4 py-3 sm:px-6 ">
-          {/* <div className="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between"> */}
-          {/* <p className="text-sm text-gray-300">
-              Showing <span className="font-medium">{indexOfFirst + 1}</span> to{" "}
-              <span className="font-medium">
-                {Math.min(indexOfLast, certifications.length)}
-              </span>{" "}
-              of <span className="font-medium">{certifications.length}</span> results
-            </p> */}
-
-          <nav
-            aria-label="Pagination"
-            className="isolate inline-flex -space-x-px rounded-md"
-          >
-            {/* Previous Button */}
-            <button
-              onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-              disabled={currentPage === 1}
-              className="relative inline-flex items-center px-3 py-2 rounded-l-lg border border-gray-700 bg-gray-800 text-sm font-medium text-gray-300 hover:bg-gray-700 disabled:opacity-40"
-            >
-              <span className="sr-only">Previous</span> ‹
-            </button>
-
-            {/* Page Numbers */}
-            {Array.from({ length: totalPages }, (_, i) => (
-              <button
-                key={i + 1}
-                onClick={() => setCurrentPage(i + 1)}
-                className={`relative inline-flex items-center px-4 py-2 text-sm font-semibold ${
-                  currentPage === i + 1
-                    ? "z-10 bg-indigo-600 text-white font-semibold"
-                    : "bg-gray-900 text-gray-300 hover:bg-gray-700"
-                }`}
-              >
-                {i + 1}
-              </button>
-            ))}
-
-            {/* Next Button */}
-            <button
-              onClick={() =>
-                setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-              }
-              disabled={currentPage === totalPages}
-              className="relative inline-flex items-center px-3 py-2 rounded-r-lg border border-gray-700 bg-gray-800 text-sm font-medium text-gray-300 hover:bg-gray-700 disabled:opacity-40"
-            >
-              <span className="sr-only">Next</span> ›
-            </button>
-          </nav>
-        </div>
-        {/* </div> */}
+            {/* Credential Action */}
+            <div className="p-6 pt-0">
+              {cert.link ? (
+                <a
+                  href={cert.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-center bg-slate-100 dark:bg-slate-800/90 text-textColor border border-cardBorder hover:bg-gradient-to-r hover:from-cyan-500 hover:to-blue-600 hover:text-white hover:border-transparent transition-all flex items-center justify-center gap-2"
+                >
+                  <i className="fa-solid fa-up-right-from-square text-[11px]"></i>
+                  <span>View Certificate</span>
+                </a>
+              ) : (
+                <div className="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-center bg-slate-100 dark:bg-slate-800/40 text-textMuted border border-cardBorder">
+                  <span>Issued upon completion</span>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
-    </>
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-center gap-2">
+          <button
+            onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+            disabled={currentPage === 1}
+            className="w-10 h-10 rounded-xl flex items-center justify-center border border-cardBorder bg-slate-100 dark:bg-slate-800/80 text-textColor disabled:opacity-30 hover:border-cyan-500 transition-colors"
+            title="Previous Page"
+          >
+            <i className="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+
+          {Array.from({ length: totalPages }, (_, i) => (
+            <button
+              key={i + 1}
+              onClick={() => setCurrentPage(i + 1)}
+              className={`w-10 h-10 rounded-xl text-xs font-bold transition-all ${
+                currentPage === i + 1
+                  ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/25"
+                  : "border border-cardBorder bg-slate-100 dark:bg-slate-800/80 text-textMuted hover:text-textColor"
+              }`}
+            >
+              {i + 1}
+            </button>
+          ))}
+
+          <button
+            onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+            disabled={currentPage === totalPages}
+            className="w-10 h-10 rounded-xl flex items-center justify-center border border-cardBorder bg-slate-100 dark:bg-slate-800/80 text-textColor disabled:opacity-30 hover:border-cyan-500 transition-colors"
+            title="Next Page"
+          >
+            <i className="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+      )}
+    </section>
   );
 }
 

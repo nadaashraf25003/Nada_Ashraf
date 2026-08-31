@@ -1,22 +1,14 @@
-// Style
 import "/src/index.css";
-
-// Assets
 import { projects } from "../../db";
-// import Nada from "/public/assets/Nada.png";
-
-// React
-import { useState } from "react";
+import { useState, useMemo } from "react";
 
 function Projects() {
-  //  Pagination State
   const [currentPage, setCurrentPage] = useState(1);
+  const [activeFilter, setActiveFilter] = useState("All");
   const projectsPerPage = 4;
 
   const parseProjectDate = (dateText) => {
     if (!dateText) return 0;
-
-    // Supports formats like "January 2026" and ranges like "Jun 2025 - Dec 2025".
     const matches = [...dateText.matchAll(/([A-Za-z]+)\s+(\d{4})/g)];
     if (!matches.length) return 0;
 
@@ -58,179 +50,265 @@ function Projects() {
     return Math.max(...timestamps);
   };
 
-  const sortedProjects = [...projects].sort(
-    (a, b) => parseProjectDate(b.date) - parseProjectDate(a.date)
-  );
+  const filters = ["All", "Digital IC & RTL", "Full-Stack & Web", "Cybersecurity & Embedded"];
 
-  //  Calculate current projects
-  const indexOfLast = currentPage * projectsPerPage;
+  const filteredProjects = useMemo(() => {
+    let list = [...projects].sort(
+      (a, b) => parseProjectDate(b.date) - parseProjectDate(a.date)
+    );
+
+    if (activeFilter === "All") return list;
+    if (activeFilter === "Digital IC & RTL") {
+      return list.filter((p) =>
+        p.tags.some(
+          (t) =>
+            t.toLowerCase().includes("verilog") ||
+            t.toLowerCase().includes("vhdl") ||
+            t.toLowerCase().includes("digital ic") ||
+            t.toLowerCase().includes("rtl") ||
+            t.toLowerCase().includes("asic") ||
+            t.toLowerCase().includes("processor") ||
+            t.toLowerCase().includes("compiler") ||
+            t.toLowerCase().includes("arbiter") ||
+            t.toLowerCase().includes("fsm")
+        )
+      );
+    }
+    if (activeFilter === "Full-Stack & Web") {
+      return list.filter((p) =>
+        p.tags.some(
+          (t) =>
+            t.toLowerCase().includes("react") ||
+            t.toLowerCase().includes("typescript") ||
+            t.toLowerCase().includes("zustand") ||
+            t.toLowerCase().includes("tanstack") ||
+            t.toLowerCase().includes("tailwind") ||
+            t.toLowerCase().includes(".net") ||
+            t.toLowerCase().includes("asp") ||
+            t.toLowerCase().includes("full") ||
+            t.toLowerCase().includes("sql server") ||
+            t.toLowerCase().includes("api") ||
+            t.toLowerCase().includes("html")
+        )
+      );
+    }
+    if (activeFilter === "Cybersecurity & Embedded") {
+      return list.filter((p) =>
+        p.tags.some(
+          (t) =>
+            t.toLowerCase().includes("zero-knowledge") ||
+            t.toLowerCase().includes("cryptography") ||
+            t.toLowerCase().includes("blockchain") ||
+            t.toLowerCase().includes("docker") ||
+            t.toLowerCase().includes("srp") ||
+            t.toLowerCase().includes("8051") ||
+            t.toLowerCase().includes("embedded") ||
+            t.toLowerCase().includes("matlab") ||
+            t.toLowerCase().includes("hardware") ||
+            t.toLowerCase().includes("telecom") ||
+            t.toLowerCase().includes("fpga")
+        )
+      );
+    }
+    return list;
+  }, [activeFilter]);
+
+  // Calculate current projects
+  const totalPages = Math.max(1, Math.ceil(filteredProjects.length / projectsPerPage));
+  const safeCurrentPage = Math.min(currentPage, totalPages);
+  const indexOfLast = safeCurrentPage * projectsPerPage;
   const indexOfFirst = indexOfLast - projectsPerPage;
-  const currentProjects = sortedProjects.slice(indexOfFirst, indexOfLast);
+  const currentProjects = filteredProjects.slice(indexOfFirst, indexOfLast);
 
-  // ✅ Calculate total pages
-  const totalPages = Math.ceil(sortedProjects.length / projectsPerPage);
+  const handleFilterChange = (filter) => {
+    setActiveFilter(filter);
+    setCurrentPage(1);
+  };
 
   return (
-    <>
-      <div className="cover px-16 items-center max-md:flex-wrap max-md:text-center gap-4 py-[10%] max-sm:p-3">
-        <p
-          className="text-5xl font-bold max-md:text-4xl text-OrangeColor mb-5 flex items-end gap-3
-        animate__animated animate__fadeInDown max-md:px-5"
-        >
-          Projects
-          <span className="block h-[5px] max-md:hidden w-[70%] bg-PrimSecColor "></span>
-        </p>
+    <section className="py-16 px-6 sm:px-10 lg:px-12 relative">
+      {/* Section Header */}
+      <div className="flex flex-col mb-10">
+        <div className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-secondColor dark:text-cyan-400 uppercase mb-2">
+          <span className="w-8 h-[2px] bg-cyan-500"></span>
+          <span>Featured Work</span>
+        </div>
+        <h2 className="text-3xl sm:text-4xl font-extrabold font-heading text-textColor">
+          Hardware & Software Projects
+        </h2>
+      </div>
 
-        {/*  Render only sliced projects */}
-        <div className="projects-container grid grid-cols-2 gap-6 max-lg:grid-cols-2 max-md:grid-cols-1 p-4">
-          {currentProjects.map((project) => (
-            <div
-              key={project.id}
-              className="project_card bg-mainColor rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow duration-300 max-sm:w-[100%] "
-            >
-              {/* Card Image */}
-              <div className="card-image relative overflow-hidden">
+      {/* Filter Tabs */}
+      <div className="flex flex-wrap gap-2.5 mb-10">
+        {filters.map((filter) => (
+          <button
+            key={filter}
+            onClick={() => handleFilterChange(filter)}
+            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
+              activeFilter === filter
+                ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/25"
+                : "bg-slate-100 dark:bg-slate-800/80 text-textMuted hover:text-textColor hover:bg-slate-200 dark:hover:bg-slate-700/80 border border-cardBorder"
+            }`}
+          >
+            {filter}
+          </button>
+        ))}
+      </div>
+
+      {/* Projects Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+        {currentProjects.map((project) => (
+          <div
+            key={project.id}
+            className="glass-card rounded-2xl border border-cardBorder overflow-hidden hover:border-cyan-500/50 hover:shadow-cardHover transition-all duration-300 flex flex-col justify-between group"
+          >
+            <div>
+              {/* Card Image with overlay */}
+              <div className="relative h-60 sm:h-64 w-full overflow-hidden bg-slate-900">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-72 object-cover hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                 />
 
-                {/* Overlay buttons */}
-                <div className="absolute inset-0 flex items-center justify-center gap-4 bg-black/40 opacity-0 hover:opacity-100 transition-opacity duration-300">
-                  <a
-                    href={project.links.demo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-white text-2xl bg-orange-500 p-3 rounded-full hover:bg-orange-600 transition-colors"
-                  >
-                    <i className="fas fa-external-link-alt"></i>
-                  </a>
+                {/* Subtle gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity"></div>
+
+                {/* Quick overlay buttons */}
+                <div className="absolute inset-0 flex items-center justify-center gap-3 opacity-0 group-hover:opacity-100 bg-black/40 backdrop-blur-xs transition-opacity duration-300">
+                  {project.links.demo && (
+                    <a
+                      href={project.links.demo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-11 h-11 rounded-full bg-cyan-500 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+                      title="Live Demo"
+                    >
+                      <i className="fas fa-external-link-alt text-sm"></i>
+                    </a>
+                  )}
+                  {project.links.github && (
+                    <a
+                      href={project.links.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-11 h-11 rounded-full bg-slate-900/90 text-white border border-slate-700 flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+                      title="GitHub Repository / Code"
+                    >
+                      <i className="fab fa-github text-base"></i>
+                    </a>
+                  )}
                 </div>
               </div>
 
-              {/* Card Details */}
-              <div className="card-detail p-5">
-                <h2 className="bg-gradient-to-r from-[#2eadff] via-[#3d83ff] to-[#7e61ff] bg-clip-text text-transparent font-extrabold text-xl mb-2">
+              {/* Card Content */}
+              <div className="p-6">
+                {/* Meta Row */}
+                <div className="flex items-center justify-between text-xs text-textMuted mb-3">
+                  <span className="flex items-center gap-1.5 font-medium">
+                    <i className="far fa-calendar text-secondColor dark:text-cyan-400"></i>
+                    {project.date}
+                  </span>
+                  {project.duration && (
+                    <span className="flex items-center gap-1.5 font-medium">
+                      <i className="far fa-clock text-orange-500"></i>
+                      {project.duration}
+                    </span>
+                  )}
+                </div>
+
+                {/* Title */}
+                <h3 className="text-xl font-bold font-heading text-textColor mb-2 group-hover:text-secondColor dark:group-hover:text-cyan-400 transition-colors">
                   {project.title}
-                </h2>
-                <p className="text-gray-500 text-sm ">
+                </h3>
+
+                {/* Description */}
+                <p className="text-textMuted text-sm leading-relaxed mb-5 line-clamp-3">
                   {project.description}
                 </p>
-              </div>
 
-              {/* Card Meta */}
-              <div className="card-meta flex justify-between gap-4 px-5 text-gray-400 text-sm mb-3">
-                <span className="flex items-center gap-1">
-                  <i className="far fa-calendar"></i> {project.date}
-                </span>
-                <span className="flex items-center gap-1">
-                  <i className="far fa-clock"></i> {project.duration}
-                </span>
+                {/* Tags */}
+                <div className="flex flex-wrap gap-1.5 mb-2">
+                  {project.tags.map((tag, index) => (
+                    <span
+                      key={index}
+                      className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/10 text-secondColor dark:text-cyan-300 border border-cyan-500/20"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
               </div>
+            </div>
 
-              {/* Card Tags */}
-              <div className="card-tags flex flex-wrap gap-2 px-5 mb-4">
-                {project.tags.map((tag, index) => (
-                  <span
-                    key={index}
-                    className="bg-gradient-to-r from-[#ff6547] via-[#ffb144] to-[#ff7053] text-white text-xs font-semibold px-3 py-1 rounded-lg shadow-sm"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Card Actions */}
-              <div className="card-actions flex flex-col gap-3 px-5 pb-5 items-center">
-                {/* <a href={project.links.demo} target="_blank" rel="noreferrer" className="w-full">
-                  <button className="card-btn flex items-center justify-center gap-2 w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm py-2 px-4 
-                  rounded-lg transition duration-300 shadow hover:scale-105">
-                    <i className="fas fa-external-link-alt"></i> View Project
-                  </button>
-                </a> */}
+            {/* Action Buttons */}
+            <div className="px-6 pb-6 pt-2 border-t border-cardBorder flex items-center gap-3">
+              {project.links.demo ? (
+                <a
+                  href={project.links.demo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-center bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm hover:shadow-md hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
+                >
+                  <i className="fas fa-arrow-up-right-from-square text-[11px]"></i>
+                  <span>Live Preview</span>
+                </a>
+              ) : null}
+              {project.links.github && (
                 <a
                   href={project.links.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full"
+                  className={`py-2.5 px-4 rounded-xl text-xs font-bold text-center bg-slate-100 dark:bg-slate-800 text-textColor border border-cardBorder hover:border-cyan-500/40 hover:scale-[1.02] transition-all flex items-center justify-center gap-2 ${
+                    project.links.demo ? "flex-1" : "w-full"
+                  }`}
                 >
-                  <button
-                    className="card-btn flex items-center justify-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-semibold text-sm py-2 px-4 
-                  rounded-lg transition duration-300 shadow hover:scale-105 w-full"
-                  >
-                    <i className="fab fa-github"></i> GitHub
-                  </button>
+                  <i className="fab fa-github text-sm"></i>
+                  <span>{project.links.demo ? "Source Code" : "View on GitHub"}</span>
                 </a>
-              </div>
+              )}
             </div>
-          ))}
-        </div>
-
-        {/*  Pagination */}
-        <div className="flex items-center justify-center border-t border-white/10 px-4 py-4 sm:px-6 ">
-          {/* <div className="flex items-center justify-center"> */}
-          {/* Info text */}
-          {/* <p className="text-sm text-gray-400">
-              Showing{" "}
-              <span className="font-semibold text-white">
-                {indexOfFirst + 1}
-              </span>{" "}
-              to{" "}
-              <span className="font-semibold text-white">
-                {Math.min(indexOfLast, projects.length)}
-              </span>{" "}
-              of{" "}
-              <span className="font-semibold text-white">
-                {projects.length}
-              </span>{" "}
-              results
-            </p> */}
-
-          {/* Pagination */}
-          <nav
-            aria-label="Pagination"
-            className="isolate inline-flex -space-x-px rounded-lg shadow-sm"
-          >
-            {/* Previous */}
-            <button
-              onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-              disabled={currentPage === 1}
-              className="relative inline-flex items-center px-3 py-2 rounded-l-lg border border-gray-700 bg-gray-800 text-sm font-medium text-gray-300 hover:bg-gray-700 disabled:opacity-40"
-            >
-              ‹
-            </button>
-
-            {/* Page Numbers */}
-            {Array.from({ length: totalPages }, (_, i) => (
-              <button
-                key={i + 1}
-                onClick={() => setCurrentPage(i + 1)}
-                className={`relative inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium transition-all ${
-                  currentPage === i + 1
-                    ? "z-10 bg-indigo-600 text-white font-semibold"
-                    : "bg-gray-900 text-gray-300 hover:bg-gray-700"
-                }`}
-              >
-                {i + 1}
-              </button>
-            ))}
-
-            {/* Next */}
-            <button
-              onClick={() =>
-                setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-              }
-              disabled={currentPage === totalPages}
-              className="relative inline-flex items-center px-3 py-2 rounded-r-lg border border-gray-700 bg-gray-800 text-sm font-medium text-gray-300 hover:bg-gray-700 disabled:opacity-40"
-            >
-              ›
-            </button>
-          </nav>
-          {/* </div> */}
-        </div>
+          </div>
+        ))}
       </div>
-    </>
+
+      {/* Modern Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-center gap-2">
+          <button
+            onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+            disabled={safeCurrentPage === 1}
+            className="w-10 h-10 rounded-xl flex items-center justify-center border border-cardBorder bg-slate-100 dark:bg-slate-800/80 text-textColor disabled:opacity-30 hover:border-cyan-500 transition-colors"
+            title="Previous Page"
+          >
+            <i className="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+
+          {Array.from({ length: totalPages }, (_, i) => (
+            <button
+              key={i + 1}
+              onClick={() => setCurrentPage(i + 1)}
+              className={`w-10 h-10 rounded-xl text-xs font-bold transition-all ${
+                safeCurrentPage === i + 1
+                  ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/25"
+                  : "border border-cardBorder bg-slate-100 dark:bg-slate-800/80 text-textMuted hover:text-textColor"
+              }`}
+            >
+              {i + 1}
+            </button>
+          ))}
+
+          <button
+            onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
+            disabled={safeCurrentPage === totalPages}
+            className="w-10 h-10 rounded-xl flex items-center justify-center border border-cardBorder bg-slate-100 dark:bg-slate-800/80 text-textColor disabled:opacity-30 hover:border-cyan-500 transition-colors"
+            title="Next Page"
+          >
+            <i className="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+      )}
+    </section>
   );
 }
 

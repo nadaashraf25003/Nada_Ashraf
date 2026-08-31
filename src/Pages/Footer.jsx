@@ -1,145 +1,93 @@
-// Style
 import "/src/index.css";
+import Nada from "/assets/Nada.png";
 
 function Footer() {
-  return (
-    <>
-      {/* <div className="cover flex h-[95vh] px-5 items-center  max-md:flex-wrap max-md:text-center gap-4"></div> */}
+  const currentYear = new Date().getFullYear();
 
-      <footer className="bg-gradient-to-tr from-[#011A3A] to-[#056a7c] text-gray-300 py-10 px-6">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Brand Section */}
-          <div className="max-w-xs">
-            <h2 className="text-3xl font-extrabold text-white tracking-wide">
-              MyPortfolio
-            </h2>
-            <p className="mt-3 text-l text-gray-400 leading-relaxed">
-              Engineering student & web developer, passionate about coding,
-              data, and problem-solving ✨
+  const navLinks = [
+    { name: "Home", href: "#Home" },
+    { name: "About", href: "#About" },
+    { name: "Education", href: "#Education" },
+    { name: "Experience", href: "#Experience" },
+    { name: "Skills", href: "#Skills" },
+    { name: "Services", href: "#Services" },
+    { name: "Projects", href: "#Projects" },
+    { name: "Achievements", href: "#Achievements" },
+    { name: "Contact", href: "#Contact" },
+  ];
+
+  return (
+    <footer className="border-t border-cardBorder pt-12 pb-8 px-6 sm:px-10 lg:px-12 bg-slate-900/40 backdrop-blur-md">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        {/* Brand */}
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-cyan-400 to-orange-500">
+            <img
+              src={Nada}
+              alt="Nada Ashraf"
+              className="w-full h-full rounded-full object-cover"
+            />
+          </div>
+          <div>
+            <h3 className="text-base font-bold font-heading text-textColor leading-tight">
+              Nada Ashraf
+            </h3>
+            <p className="text-xs text-textMuted">
+              Digital IC Design & Full-Stack Engineer
             </p>
           </div>
-
-          {/* Links Section */}
-          <div>
-            <h3 className="text-xl font-semibold text-white mb-4">
-              Quick Links
-            </h3>
-            <ul className="space-y-2 text-[17px]">
-              <li>
-                <a href="#Home" className="hover:text-white">
-                  Home
-                </a>
-              </li>
-              <li>
-                <a href="#Projects" className="hover:text-white">
-                  Projects
-                </a>
-              </li>
-              <li>
-                <a href="#Services" className="hover:text-white">
-                  Services
-                </a>
-              </li>
-              <li>
-                <a href="#Achievements" className="hover:text-white">
-                  Achievements
-                </a>
-              </li>
-              <li>
-                <a href="#Contact" className="hover:text-white">
-                  Contact
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Social Media Section */}
-          <div>
-            <h3 className="text-xl font-semibold text-white mb-4">Connect</h3>
-            <div className="links ">
-              <div className="flex items-center cursor-pointer">
-                <a
-                  href="https://www.linkedin.com/in/nada-ashraf-386223287/"
-                  className="text-gray-200 text-[1.5rem] hover:scale-125  transition-all duration-200 mr-4"
-                >
-                  <i class="fa-brands fa-linkedin"></i>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/nada-ashraf-386223287/"
-                  className="hover:scale-110  transition-all duration-200 "
-                >
-                  <span>Linkedin</span>
-                </a>
-              </div>
-
-              <div className="flex items-center cursor-pointer">
-                <a
-                  href="https://github.com/nadaashraf25003"
-                  className="text-gray-200 text-[1.5rem] hover:scale-125    transition-all duration-200 mr-4"
-                >
-                  <i class="fa-brands fa-square-github"></i>
-                </a>
-                <a
-                  href="https://github.com/nadaashraf25003"
-                  className="hover:scale-110  transition-all duration-200 "
-                >
-                  <span>Github</span>
-                </a>
-              </div>
-              <div className="flex items-center cursor-pointer">
-                <a
-                  href="https://www.facebook.com/nadaasraf.asraf.3"
-                  className="text-gray-200 text-[1.5rem] hover:scale-125    transition-all duration-200 mr-4"
-                >
-                  <i class="fa-brands fa-square-facebook"></i>
-                </a>
-                <a
-                  href="https://www.facebook.com/nadaasraf.asraf.3"
-                  className="hover:scale-110  transition-all duration-200 "
-                >
-                  <span>Facebook</span>
-                </a>
-              </div>
-              <div className="flex items-center cursor-pointer">
-                <a
-                  href="https://www.instagram.com/nada_ashraf252003/?__pwa=1"
-                  className="text-gray-200 text-[1.5rem] hover:scale-125    transition-all duration-200 mr-4"
-                >
-                  <i class="fa-brands fa-square-instagram"></i>
-                </a>
-                <a
-                  href="https://www.instagram.com/nada_ashraf252003/?__pwa=1"
-                  className="hover:scale-110  transition-all duration-200 "
-                >
-                  <span>Instagram</span>
-                </a>
-              </div>
-              <div className="flex items-center cursor-pointer">
-                <a
-                  href="https://wa.me/201143942227"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-gray-200 text-[1.5rem] hover:scale-125    transition-all duration-200 mr-4"
-                >
-                  <i class="fa-brands fa-square-whatsapp"></i>
-                </a>
-                <a
-                  href="https://wa.me/201143942227"
-                  className="hover:scale-110  transition-all duration-200 "
-                >
-                  <span>Whatsapp</span>
-                </a>
-              </div>
-            </div>
-          </div>
         </div>
 
-        {/* Bottom Section */}
-        <div className="text-center text-sm text-gray-500 mt-8 border-t border-gray-700 pt-4">
-          © {new Date().getFullYear()} Nada Ashraf. All rights reserved.
+        {/* Quick Nav */}
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-textMuted font-medium">
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="hover:text-secondColor dark:hover:text-cyan-400 transition-colors"
+            >
+              {link.name}
+            </a>
+          ))}
         </div>
-      </footer>
-    </>
+
+        {/* Social Dock */}
+        <div className="flex items-center gap-2">
+          <a
+            href="https://www.linkedin.com/in/nada-ashraf-386223287/"
+            target="_blank"
+            rel="noreferrer"
+            className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-textMuted hover:text-blue-500 transition-colors"
+            title="LinkedIn"
+          >
+            <i className="fa-brands fa-linkedin-in text-xs"></i>
+          </a>
+          <a
+            href="https://github.com/nadaashraf25003"
+            target="_blank"
+            rel="noreferrer"
+            className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-textMuted hover:text-cyan-400 transition-colors"
+            title="GitHub"
+          >
+            <i className="fa-brands fa-github text-xs"></i>
+          </a>
+          <a
+            href="https://wa.me/201143942227"
+            target="_blank"
+            rel="noreferrer"
+            className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-textMuted hover:text-emerald-400 transition-colors"
+            title="WhatsApp"
+          >
+            <i className="fa-brands fa-whatsapp text-xs"></i>
+          </a>
+        </div>
+      </div>
+
+      {/* Copyright */}
+      <div className="mt-8 pt-6 border-t border-cardBorder text-center text-xs text-textMuted">
+        <p>© {currentYear} Nada Ashraf. Crafted with passion, clean code & modern design.</p>
+      </div>
+    </footer>
   );
 }
 

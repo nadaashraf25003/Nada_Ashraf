@@ -1,116 +1,163 @@
-// Style
 import "/src/index.css";
-
-// Assets
-import Nada from "/public/assets/Nada.png";
+import Nada from "/assets/Nada.png";
 import cvFile from "../assets/Nada_Ashraf_CV.pdf";
+import { useEffect, useState } from "react";
 
 function Cover() {
+  const roles = [
+    "Digital IC Design & RTL Engineer",
+    "Full-Stack (.NET & React) Developer",
+    "Communication & Electronics Engineer",
+    "Engineering Instructor",
+  ];
+  const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentRoleIndex((prev) => (prev + 1) % roles.length);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
+
   return (
-    <>
-      {/* h-full max-sm:h-[100vh] max-w-sm:h-[200vh] */}
-      <div className="relative cover flex px-16 items-center py-20 md:py-24 lg:py-[12%] max-lg:flex-wrap max-lg:justify-center gap-4">
-        <div className="right w-3/4 max-md:w-full ">
-          <h1
-            className="text-5xl font-bold max-md:text-3xl text-OrangeColor mb-5
-          typing "
-          >
-            Hi, I'm Nada Ashraf
+    <section className="relative overflow-hidden py-12 md:py-20 px-6 sm:px-10 lg:px-12">
+      {/* Ambient background glow orbs */}
+      <div className="absolute -top-24 -left-24 w-96 h-96 bg-cyan-500/15 dark:bg-cyan-500/10 rounded-full blur-3xl pointer-events-none animate-pulse-glow"></div>
+      <div className="absolute top-1/2 -right-24 w-96 h-96 bg-blue-500/15 dark:bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute -bottom-20 left-1/3 w-80 h-80 bg-orange-500/15 dark:bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        {/* Left / Main Introduction */}
+        <div className="lg:col-span-7 flex flex-col items-start text-left max-lg:items-center max-lg:text-center">
+          {/* Welcome Badge */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-cardBorder text-xs font-semibold text-secondColor dark:text-cyan-400 mb-6 shadow-sm">
+            <span className="flex h-2 w-2 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+            </span>
+            <span>Welcome to my engineering portfolio</span>
+          </div>
+
+          {/* Heading */}
+          <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold font-heading text-textColor tracking-tight leading-[1.15] mb-4">
+            Hi, I'm{" "}
+            <span className="gradient-text font-black">Nada Ashraf</span>
           </h1>
-          <p
-            className="text-secondColor text-2xl max-md:text-lg font-extrabold mb-5
-          animate__animated animate__fadeInUp "
-          >
-           Full stack (React, .NET) Developer
-          </p>
-          <p className="text-textColor font-bold max-md:indent-0 indent-16">
-            A Communication & Electronics Engineering student passionate about
-            web development, data analytics, and emerging technologies. I build
-            responsive websites, create data-driven insights, and enjoy teaching
-            as a Web Development Instructor. My projects reflect my drive to
-            solve real-world problems and grow as a skilled software engineer
-            and data analyst.
-          </p>
-          <div className="flex gap-4 mt-10 max-md:text-center max-sm:flex-wrap max-lg:justify-center">
-            {/* <button
-              className="px-6 py-3 rounded-md font-semibold 
-                     bg-btnColor text-btnTxTColor 
-                     hover:bg-[#029bb7] hover:text-black 
-                     shadow-md hover:shadow-lg 
-                     transition-all duration-300 ease-in-out"
-            >
-              My Projects
-            </button>
 
-            <button
-              className="px-6 py-3 rounded-md font-semibold 
-                     bg-btnColor text-btnTxTColor 
-                     hover:bg-[#029bb7] hover:text-black
-                     shadow-md hover:shadow-lg 
-                     transition-all duration-300 ease-in-out"
-            >
-              Download CV
-            </button> */}
-            <a href="#Projects">
-              <button class="button">
-                <div className="text">My Projects</div>
-              </button>
+          {/* Animated Dynamic Role */}
+          <div className="h-10 sm:h-12 flex items-center mb-6">
+            <span className="text-xl sm:text-2xl lg:text-3xl font-bold font-heading text-secondColor dark:text-cyan-300 transition-all duration-300">
+              {roles[currentRoleIndex]}
+            </span>
+          </div>
+
+          {/* Bio Description */}
+          <p className="text-textMuted text-base sm:text-lg leading-relaxed mb-8 max-w-2xl font-normal">
+            Communication & Electronics Engineering student at Shoubra Faculty of Engineering
+            (Cumulative Grade: <span className="text-secondColor dark:text-cyan-400 font-semibold">Excellent</span>).
+            Passionate about <span className="text-textColor font-semibold">Digital IC Design & RTL-to-GDS ASIC flow</span>,
+            synthesizable hardware architectures, as well as{" "}
+            <span className="text-textColor font-semibold">Full-Stack Web Development (.NET & React)</span>.
+          </p>
+
+          {/* Quick Skill Tags */}
+          <div className="flex flex-wrap gap-2 mb-8 max-lg:justify-center">
+            {[
+              "Verilog HDL",
+              "VHDL",
+              "Design Compiler",
+              "SpyGlass & Formality",
+              "React.js",
+              ".NET & C#",
+              "ASP.NET Core",
+              "SQL Server",
+            ].map((skill) => (
+              <span
+                key={skill}
+                className="px-3 py-1 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800/60 text-textColor border border-cardBorder"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+
+          {/* CTA Action Buttons */}
+          <div className="flex flex-wrap gap-4 items-center max-lg:justify-center">
+            <a href="#Projects" className="btn-primary">
+              <i className="fa-solid fa-layer-group"></i>
+              <span>Explore Projects</span>
             </a>
+
             <a
-              href={cvFile} // path in public folder
-              download="Nada_Ashraf_CV.pdf" // file name when downloaded
+              href={cvFile}
+              download="Nada_Ashraf_CV.pdf"
+              className="btn-secondary"
             >
-              {" "}
-              <button class="button">
-                <div className="text">
-                  <i class="fa-solid fa-download"></i> Download CV
-                </div>
-              </button>
+              <i className="fa-solid fa-file-arrow-down text-secondColor dark:text-cyan-400"></i>
+              <span>Download CV</span>
+            </a>
+
+            <a href="#Contact" className="btn-secondary">
+              <i className="fa-regular fa-paper-plane text-orange-500"></i>
+              <span>Contact Me</span>
             </a>
           </div>
         </div>
-        <div className="left relative max-md:mx-auto">
-          <div
-            className="relative group w-[100%] max-lg:w-[350px] max-md:w-[300px] max-sm:w-[200px] max-sm:rounded-none   
-            mx-auto rounded-full overflow-hidden shadow-xl shadow-gray-500/30  bg-PrimSecColor p-[4px]  "
-          >
-            <img
-              src={Nada}
-              alt="cover"
-              className="rounded-full max-md:w-[300px] max-sm:w-[200px] max-sm:rounded-none w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105"
-            />
+
+        {/* Right / Hero Avatar with Tech Badges */}
+        <div className="lg:col-span-5 flex justify-center items-center relative mt-6 lg:mt-0">
+          <div className="relative">
+            {/* Glowing Gradient Backdrop Circle */}
+            <div className="absolute -inset-2 rounded-full bg-gradient-to-tr from-cyan-400 via-blue-500 to-orange-500 opacity-70 blur-xl animate-pulse-glow"></div>
+
+            {/* Profile Avatar Frame */}
+            <div className="relative w-64 h-64 sm:w-72 sm:h-72 xl:w-80 xl:h-80 rounded-full p-2 bg-gradient-to-tr from-cyan-400 via-blue-600 to-orange-500 shadow-2xl">
+              <div className="w-full h-full rounded-full overflow-hidden bg-slate-900 border-4 border-slate-900/80">
+                <img
+                  src={Nada}
+                  alt="Nada Ashraf"
+                  className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700 ease-out"
+                />
+              </div>
+            </div>
+
+            {/* Floating Tech Badge 1: Verilog / RTL */}
+            <div className="absolute -top-2 -left-4 sm:-left-6 px-3.5 py-2 rounded-2xl glass-card border border-cyan-500/30 flex items-center gap-2 shadow-lg animate-float">
+              <i className="fa-solid fa-microchip text-cyan-400 text-lg sm:text-xl"></i>
+              <span className="text-xs font-bold text-textColor">RTL / Verilog</span>
+            </div>
+
+            {/* Floating Tech Badge 2: .NET */}
+            <div
+              className="absolute -bottom-2 -left-2 sm:-left-4 px-3.5 py-2 rounded-2xl glass-card border border-indigo-500/30 flex items-center gap-2 shadow-lg animate-float"
+              style={{ animationDelay: "1.5s" }}
+            >
+              <i className="devicon-dot-net-plain text-indigo-400 text-xl sm:text-2xl"></i>
+              <span className="text-xs font-bold text-textColor">.NET & C#</span>
+            </div>
+
+            {/* Floating Tech Badge 3: React */}
+            <div
+              className="absolute top-1/4 -right-6 sm:-right-8 px-3.5 py-2 rounded-2xl glass-card border border-cyan-500/30 flex items-center gap-2 shadow-lg animate-float"
+              style={{ animationDelay: "2.5s" }}
+            >
+              <i className="devicon-react-original text-cyan-400 text-xl sm:text-2xl"></i>
+              <span className="text-xs font-bold text-textColor">React</span>
+            </div>
+
+            {/* Floating Tech Badge 4: ASIC & EDA */}
+            <div
+              className="absolute -bottom-4 right-4 sm:right-6 px-3.5 py-2 rounded-2xl glass-card border border-orange-500/30 flex items-center gap-2 shadow-lg animate-float"
+              style={{ animationDelay: "3.2s" }}
+            >
+              <i className="fa-solid fa-gears text-orange-400 text-lg sm:text-xl"></i>
+              <span className="text-xs font-bold text-textColor">ASIC & EDA</span>
+            </div>
           </div>
-        </div>
-
-        <div className="flex gap-4 absolute bottom-16 left-5 max-md:hidden">
-          <span className="w-[150px] bg-PrimSecColor h-[10px] block"></span>
-          <span className="w-[10px] bg-PrimSecColor h-[10px] block"></span>
-          <span className="w-[10px] bg-PrimSecColor h-[10px] block"></span>
-          <span className="w-[10px] bg-PrimSecColor h-[10px] block"></span>
-        </div>
-
-        <div className="flex flex-col gap-4 absolute bottom-16 left-5 max-md:hidden">
-          <span className="h-[10px] bg-PrimSecColor w-[10px] block"></span>
-          <span className="h-[10px] bg-PrimSecColor w-[10px] block"></span>
-          <span className="h-[10px] bg-PrimSecColor w-[10px] block"></span>
-          <span className="h-[100px] bg-PrimSecColor w-[10px] block"></span>
-        </div>
-
-        <div className="flex gap-4 absolute bottom-16 right-32 max-md:hidden">
-          <span className="w-[10px] bg-PrimSecColor h-[10px] block"></span>
-          <span className="w-[10px] bg-PrimSecColor h-[10px] block"></span>
-          <span className="w-[10px] bg-PrimSecColor h-[10px] block"></span>
-          <span className="w-[150px] bg-PrimSecColor h-[10px] block"></span>
-        </div>
-
-        <div className="flex flex-col gap-4 absolute top-10 left-5 max-md:hidden">
-          <span className="h-[100px] bg-PrimSecColor w-[10px] block"></span>
-          <span className="h-[10px] bg-PrimSecColor w-[10px] block"></span>
-          <span className="h-[10px] bg-PrimSecColor w-[10px] block"></span>
-          <span className="h-[10px] bg-PrimSecColor w-[10px] block"></span>
         </div>
       </div>
-    </>
+    </section>
   );
 }
 
