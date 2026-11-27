@@ -88,7 +88,9 @@ function Projects() {
             t.toLowerCase().includes("full") ||
             t.toLowerCase().includes("sql server") ||
             t.toLowerCase().includes("api") ||
-            t.toLowerCase().includes("html")
+            t.toLowerCase().includes("html") ||
+            t.toLowerCase().includes("fastapi") ||
+            t.toLowerCase().includes("python")
         )
       );
     }
@@ -187,6 +189,39 @@ function Projects() {
                       <i className="fas fa-external-link-alt text-sm"></i>
                     </a>
                   )}
+                  {project.links.swagger && (
+                    <a
+                      href={project.links.swagger}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+                      title="Live API & Swagger Docs"
+                    >
+                      <i className="fas fa-file-code text-xs"></i>
+                    </a>
+                  )}
+                  {project.links.report && (
+                    <a
+                      href={project.links.report}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-11 h-11 rounded-full bg-amber-600 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+                      title="Technical Report (PDF)"
+                    >
+                      <i className="fas fa-file-pdf text-xs"></i>
+                    </a>
+                  )}
+                  {project.links.video && (
+                    <a
+                      href={project.links.video}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="w-11 h-11 rounded-full bg-rose-600 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
+                      title="Project Walkthrough Video"
+                    >
+                      <i className="fas fa-play text-xs"></i>
+                    </a>
+                  )}
                   {project.links.github && (
                     <a
                       href={project.links.github}
@@ -242,25 +277,63 @@ function Projects() {
             </div>
 
             {/* Action Buttons */}
-            <div className="px-6 pb-6 pt-2 border-t border-cardBorder flex items-center gap-3">
+            <div className="px-6 pb-6 pt-2 border-t border-cardBorder flex items-center gap-2">
               {project.links.demo ? (
                 <a
                   href={project.links.demo}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 py-2.5 px-4 rounded-xl text-xs font-bold text-center bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm hover:shadow-md hover:scale-[1.02] transition-all flex items-center justify-center gap-2"
+                  className="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold text-center bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-sm hover:shadow-md hover:scale-[1.02] transition-all flex items-center justify-center gap-1.5"
                 >
                   <i className="fas fa-arrow-up-right-from-square text-[11px]"></i>
                   <span>Live Preview</span>
                 </a>
               ) : null}
+              {project.links.swagger && (
+                <a
+                  href={project.links.swagger}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="py-2.5 px-3 rounded-xl text-xs font-bold text-center bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500 hover:text-white border border-emerald-500/30 hover:scale-[1.02] transition-all flex items-center justify-center gap-1.5"
+                  title="Live API & Swagger Docs"
+                >
+                  <i className="fas fa-file-code text-xs"></i>
+                  <span>Swagger</span>
+                </a>
+              )}
+              {project.links.report && (
+                <a
+                  href={project.links.report}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`${
+                    !project.links.demo ? "flex-1" : ""
+                  } py-2.5 px-3 rounded-xl text-xs font-bold text-center bg-amber-500/10 text-amber-500 hover:bg-amber-500 hover:text-white border border-amber-500/30 hover:scale-[1.02] transition-all flex items-center justify-center gap-1.5`}
+                  title="Technical Report (PDF)"
+                >
+                  <i className="fas fa-file-pdf text-xs"></i>
+                  <span>Report (PDF)</span>
+                </a>
+              )}
+              {project.links.video && (
+                <a
+                  href={project.links.video}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="py-2.5 px-3 rounded-xl text-xs font-bold text-center bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white border border-rose-500/30 hover:scale-[1.02] transition-all flex items-center justify-center gap-1.5"
+                  title="Watch Walkthrough Video"
+                >
+                  <i className="fas fa-video text-xs"></i>
+                  <span>Video</span>
+                </a>
+              )}
               {project.links.github && (
                 <a
                   href={project.links.github}
                   target="_blank"
                   rel="noreferrer"
-                  className={`py-2.5 px-4 rounded-xl text-xs font-bold text-center bg-slate-100 dark:bg-slate-800 text-textColor border border-cardBorder hover:border-cyan-500/40 hover:scale-[1.02] transition-all flex items-center justify-center gap-2 ${
-                    project.links.demo ? "flex-1" : "w-full"
+                  className={`py-2.5 px-3 rounded-xl text-xs font-bold text-center bg-slate-100 dark:bg-slate-800 text-textColor border border-cardBorder hover:border-cyan-500/40 hover:scale-[1.02] transition-all flex items-center justify-center gap-1.5 ${
+                    project.links.demo || project.links.report ? "flex-1" : "w-full"
                   }`}
                 >
                   <i className="fab fa-github text-sm"></i>

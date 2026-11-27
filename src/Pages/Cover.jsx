@@ -1,7 +1,8 @@
 import "/src/index.css";
 import Nada from "/assets/Nada.png";
-import cvFile from "../assets/Nada_Ashraf_CV.pdf";
-import { useEffect, useState } from "react";
+import fullStackCv from "../assets/Nada_Ashraf_FullStack_CV.pdf";
+import digitalIcCv from "../assets/Nada_Ashraf_Digital_IC_CV.pdf";
+import { useEffect, useState, useRef } from "react";
 
 function Cover() {
   const roles = [
@@ -11,6 +12,7 @@ function Cover() {
     "Engineering Instructor",
   ];
   const [currentRoleIndex, setCurrentRoleIndex] = useState(0);
+  const [showCvModal, setShowCvModal] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -19,6 +21,26 @@ function Cover() {
 
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setShowCvModal(false);
+      }
+    };
+
+    if (showCvModal) {
+      document.body.style.overflow = "hidden";
+      document.addEventListener("keydown", handleKeyDown);
+    } else {
+      document.body.style.overflow = "unset";
+    }
+
+    return () => {
+      document.body.style.overflow = "unset";
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [showCvModal]);
 
   return (
     <section className="relative overflow-hidden py-12 md:py-20 px-6 sm:px-10 lg:px-12">
@@ -83,20 +105,22 @@ function Cover() {
           </div>
 
           {/* CTA Action Buttons */}
-          <div className="flex flex-wrap gap-4 items-center max-lg:justify-center">
+          <div className="flex flex-wrap gap-4 items-center max-lg:justify-center relative">
             <a href="#Projects" className="btn-primary">
               <i className="fa-solid fa-layer-group"></i>
               <span>Explore Projects</span>
             </a>
 
-            <a
-              href={cvFile}
-              download="Nada_Ashraf_CV.pdf"
-              className="btn-secondary"
+            {/* Download CV Trigger Button */}
+            <button
+              type="button"
+              onClick={() => setShowCvModal(true)}
+              className="btn-secondary flex items-center gap-2 group cursor-pointer"
+              aria-haspopup="dialog"
             >
-              <i className="fa-solid fa-file-arrow-down text-secondColor dark:text-cyan-400"></i>
+              <i className="fa-solid fa-file-arrow-down text-secondColor dark:text-cyan-400 group-hover:translate-y-0.5 transition-transform"></i>
               <span>Download CV</span>
-            </a>
+            </button>
 
             <a href="#Contact" className="btn-secondary">
               <i className="fa-regular fa-paper-plane text-orange-500"></i>
@@ -157,6 +181,131 @@ function Cover() {
           </div>
         </div>
       </div>
+
+      {/* Dual CV Selection Modal (Fixed Overlay - 100% immune to parent overflow/clipping) */}
+      {showCvModal && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fadeIn"
+          onClick={() => setShowCvModal(false)}
+        >
+          <div
+            className="relative w-full max-w-lg rounded-3xl glass-card border border-cyan-500/40 p-6 sm:p-7 shadow-2xl backdrop-blur-2xl bg-slate-900/95 text-textColor space-y-5"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex items-start justify-between gap-4 border-b border-cardBorder pb-4">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-cyan-500/10 text-secondColor dark:text-cyan-400 border border-cyan-500/20 mb-2">
+                  <i className="fa-solid fa-file-lines"></i>
+                  <span>Select Resume</span>
+                </span>
+                <h3 className="text-xl sm:text-2xl font-bold font-heading text-textColor">
+                  Download Specialized CV
+                </h3>
+                <p className="text-xs sm:text-sm text-textMuted mt-1">
+                  Choose your engineering domain to download or preview:
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowCvModal(false)}
+                className="w-9 h-9 rounded-xl bg-slate-800 text-textMuted hover:text-textColor hover:bg-slate-700 flex items-center justify-center transition-colors cursor-pointer"
+                title="Close"
+              >
+                <i className="fa-solid fa-xmark text-sm"></i>
+              </button>
+            </div>
+
+            {/* Options List */}
+            <div className="space-y-3.5">
+              {/* Option 1: Full-Stack CV */}
+              <div className="p-4 rounded-2xl bg-slate-800/60 hover:bg-cyan-500/10 border border-cardBorder hover:border-cyan-500/50 transition-all flex items-center justify-between gap-4 group">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-12 h-12 rounded-2xl bg-cyan-500/15 text-secondColor dark:text-cyan-400 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <i className="fa-solid fa-code"></i>
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="text-sm sm:text-base font-bold text-textColor group-hover:text-cyan-400 transition-colors">
+                      Full-Stack Web CV
+                    </h4>
+                    <p className="text-xs text-textMuted mt-0.5">
+                      .NET 10, React 19, TypeScript, SQL Server & APIs
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <a
+                    href="https://drive.google.com/file/d/1JlAAoY5Pp5Zb3jUhG93rKOLpVxXX0j7t/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-textMuted hover:text-cyan-400 border border-cardBorder flex items-center justify-center text-sm transition-colors"
+                    title="Preview Full-Stack CV on Google Drive"
+                  >
+                    <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <a
+                    href={fullStackCv}
+                    download="Nada_Ashraf_FullStack_CV.pdf"
+                    onClick={() => setShowCvModal(false)}
+                    className="py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs sm:text-sm font-bold shadow-md hover:scale-105 transition-all flex items-center gap-1.5 cursor-pointer"
+                    title="Download Full-Stack CV PDF"
+                  >
+                    <i className="fa-solid fa-download text-xs"></i>
+                    <span>PDF</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Option 2: Digital IC & RTL CV */}
+              <div className="p-4 rounded-2xl bg-slate-800/60 hover:bg-orange-500/10 border border-cardBorder hover:border-orange-500/50 transition-all flex items-center justify-between gap-4 group">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-12 h-12 rounded-2xl bg-orange-500/15 text-orange-500 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-110 transition-transform">
+                    <i className="fa-solid fa-microchip"></i>
+                  </div>
+                  <div className="min-w-0">
+                    <h4 className="text-sm sm:text-base font-bold text-textColor group-hover:text-orange-400 transition-colors">
+                      Digital IC & RTL CV
+                    </h4>
+                    <p className="text-xs text-textMuted mt-0.5">
+                      RTL-to-GDSII, Verilog, Synopsys & Cadence
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <a
+                    href="https://drive.google.com/file/d/1KEX1VLkHFWalCTK4bEmoF3MfN1ZuwUK2/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-textMuted hover:text-orange-400 border border-cardBorder flex items-center justify-center text-sm transition-colors"
+                    title="Preview Digital IC CV on Google Drive"
+                  >
+                    <i className="fa-solid fa-arrow-up-right-from-square"></i>
+                  </a>
+                  <a
+                    href={digitalIcCv}
+                    download="Nada_Ashraf_Digital_IC_CV.pdf"
+                    onClick={() => setShowCvModal(false)}
+                    className="py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 text-white text-xs sm:text-sm font-bold shadow-md hover:scale-105 transition-all flex items-center gap-1.5 cursor-pointer"
+                    title="Download Digital IC CV PDF"
+                  >
+                    <i className="fa-solid fa-download text-xs"></i>
+                    <span>PDF</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Quick Footer hint */}
+            <div className="pt-2 text-center text-xs text-textMuted flex items-center justify-center gap-1.5 border-t border-cardBorder">
+              <i className="fa-regular fa-circle-question text-cyan-400 text-[11px]"></i>
+              <span>Both resumes include detailed project repositories and signoff metrics</span>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

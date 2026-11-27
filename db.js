@@ -11,14 +11,34 @@ export const education = [
     status: "Cumulative Grade: Excellent",
   },
   {
-    id: 2,
-    title: "Digital IC Design Diploma (RTL-to-GDS ASIC Flow)",
-    institution: "Under supervision of Eng. Ali El-Temsah",
+    id: 6,
+    title: "ASP.NET Backend Development Career Training",
+    institution: "TechMaster Academy (Supervised by Eng. Mohamed Ayman)",
     description:
-      "Comprehensive ASIC flow training covering efficient Verilog RTL coding, self-checking testbenches, TCL scripting, STA, low-power design, Clock Domain Crossing (CDC), Lint/CDC/RDC in SpyGlass, RTL synthesis using Synopsys Design Compiler, DFT insertion, and formal verification in Formality, completed with an end-to-end RTL-to-GDS capstone digital system.",
+      "Intensive 8-week backend engineering program (40 hrs/week) covering .NET 10, C# 13, ASP.NET Core Minimal APIs, Modular Clean Architecture across 25 independent projects, EF Core Code-First, SQL Server, and FluentValidation. Architected CareSync modern healthcare platform as the capstone project.",
+    period: "Aug 2026 – Oct 2026",
+    icon: "fa-solid fa-server",
+    status: "Completed",
+  },
+  {
+    id: 5,
+    title: "Front-End Development — Gig Skill Boost Program",
+    institution: "Nile University (NU IECC) & Banque Misr Foundation",
+    description:
+      "Intensive Front-End & Full-Stack development training offered by Nile University's Innovation, Entrepreneurship and Competitiveness Center (IECC) and funded by Banque Misr Foundation for Community Development. Specialized in modern React 18, TypeScript, Tailwind CSS, API architectures, authentication, and agile team delivery, culminating in the enterprise GEM Gym & Membership Management System capstone project.",
+    period: "Completed: Sep 2026",
+    icon: "fa-brands fa-react",
+    status: "Completed",
+  },
+  {
+    id: 2,
+    title: "Digital IC Design Diploma (RTL-to-GDSII ASIC Flow)",
+    institution: "ElGolf Training Center · Under supervision of Eng. Ali M. Eltemsah",
+    description:
+      "Comprehensive 3-month ASIC flow training covering synthesizable Verilog RTL, QuestaSim self-checking testbenches, TCL scripting, STA, low-power design, Synopsys SpyGlass Lint/CDC/RDC (0 fatal, 0 unresolved), Design Compiler Ultra synthesis, DFT Compiler (4 scan chains, 99.65% ATPG coverage), Formality logical equivalence, Cadence First Encounter PnR (0 DRC/LVS), PrimeTime PX power signoff (0.4061 mW), and SDF-annotated GLS. Capstone: RTL-to-GDSII Implementation of a Low-Power Multi-Clock Domain SoC Controller.",
     period: "Jun 2026 – Sep 2026",
     icon: "fa-solid fa-microchip",
-    status: "Completed",
+    status: "Grade: Excellent",
   },
   {
     id: 3,
@@ -45,15 +65,50 @@ export const education = [
 /* =========== Experiences ===========  */
 export const experiences = [
   {
+    role: "ASP.NET Backend Developer Trainee",
+    organization: "TechMaster Academy · Intensive Career Program",
+    duration: "Aug 2026 – Oct 2026 · 2 mos",
+    details: [
+      "Engineered CareSync, a 25-project enterprise healthcare management platform utilizing .NET 10, C# 13, and ASP.NET Core Minimal APIs.",
+      "Architected Modular Clean Architecture with strict domain boundaries across Patient, Doctor, and Admin modules.",
+      "Designed and optimized SQL Server database persistence using EF Core Code-First migrations, automated seeders, and Auditable Interceptors.",
+      "Implemented role-based authorization, FluentValidation pipelines, centralized global exception middleware, and interactive Swagger/OpenAPI documentation.",
+      "Integrated backend endpoints with a responsive React 19 + TypeScript frontend deployed on Vercel.",
+    ],
+  },
+  {
+    role: ".NET Web Development Trainee",
+    organization: "Information Technology Institute (ITI)",
+    duration: "Aug 2026 – Sep 2026 · 144 hrs",
+    details: [
+      "Completed 144 hours of intensive professional training in enterprise web development using .NET under supervision of ITI.",
+      "Mastered C# programming, object-oriented architecture, ASP.NET MVC, and Entity Framework ORM.",
+      "Designed and queried relational databases with Microsoft SQL Server, focusing on database normalization and schema design.",
+      "Trained on Generative AI, autonomous AI agents, and workflow automation for modern developer productivity.",
+      "Gained practical knowledge in freelancing fundamentals, project scoping, client communication, and freelance delivery.",
+    ],
+  },
+  {
+    role: "Front-End Developer Trainee",
+    organization: "Gig Skill Boost Program · Nile University (NU IECC) & Banque Misr Foundation",
+    duration: "Jul 2026 – Sep 2026 · 3 mos",
+    details: [
+      "Collaborated in an agile cross-functional team to design and build GEM, an enterprise-grade full-stack gym and membership management platform.",
+      "Engineered modern responsive front-end interfaces using React 18, TypeScript, Tailwind CSS, and Vite with custom SVG analytics charts.",
+      "Integrated front-end views with Python (FastAPI) backend services, SQLAlchemy 2.0, Pydantic v2, and secure JWT authentication.",
+      "Implemented key modules including Public Portal & digital QR pass lookup, 1-click reception check-in with live visitor counter, multi-branch switching, BMI tracking, and executive analytics dashboard.",
+    ],
+  },
+  {
     role: "Digital IC Design & RTL Engineer Trainee",
-    organization: "Digital IC Design Diploma (Eng. Ali El-Temsah)",
+    organization: "Digital IC Design Diploma (Supervised by Eng. Ali M. Eltemsah)",
     duration: "Jun 2026 – Sep 2026 · 3 mos",
     details: [
-      "Designed and verified a low-power multi-clock digital system from RTL to GDSII using Verilog HDL.",
-      "Engineered RTL blocks: UART transceiver, ALU, register file, sync/async FIFOs, clock divider, clock gating, synchronizers, and controller FSM.",
-      "Developed self-checking testbenches and validated functional coverage across corner cases in ModelSim/Questa.",
-      "Performed logic synthesis with Synopsys Design Compiler and resolved Lint/CDC/RDC violations with SpyGlass.",
-      "Verified RTL-to-netlist logical equivalence using Synopsys Formality and carried the physical design through CTS, routing, timing closure, and GDSII generation.",
+      "Engineered an autonomous multi-clock domain SoC controller from Verilog RTL down to signoff GDSII with oversampled UART, 12-state master FSM (SYS_CTRL), latch-based clock gating (TLATNCAX12M), and dual-clock asynchronous FIFO with Gray-code synchronizers.",
+      "Achieved 100% self-checking verification pass in QuestaSim and clean signoff in Synopsys SpyGlass with 0 fatal errors and 0 unresolved CDC/RDC crossings.",
+      "Synthesized 1,856 cells with zero setup violations in Design Compiler Ultra, and inserted 4 scan chains (379 scan FFs) achieving 99.65% ATPG test coverage in DFT Compiler.",
+      "Proved 100% Pre-PnR and Post-PnR logical equivalence in Synopsys Formality and closed physical design in Cadence First Encounter with 0 DRC, 0 LVS, 0 Antenna, and positive slack.",
+      "Verified signoff power at 0.4061 mW in Synopsys PrimeTime PX and passed 6/6 Gate-Level Simulation test cases under full SDF timing back-annotation.",
     ],
   },
   {
@@ -197,6 +252,57 @@ export const skills = [
 /* =========== Certifications ===========  */
 export const certifications = [
   {
+    id: 18,
+    title: "Digital IC Design Diploma (RTL-to-GDSII ASIC Flow)",
+    issuer: "ElGolf Training Center · Eng. Ali Mohamed El-Temsah",
+    year: "2026",
+    completionDate: "10/2026",
+    duration: "3 Complete Months",
+    link: "https://drive.google.com/file/d/1sjQGbx7GO9KAvB8iKBx2VjRZlM2_95sv/view?usp=sharing",
+    description:
+      "Certificate of Completion with Grade: Excellent for three complete months of intensive Digital IC Design Training supervised by Eng. Ali M. Eltemsah. Covered the full RTL-to-GDSII flow: synthesizable Verilog, self-checking testbenches, SpyGlass Lint/CDC/RDC, Synopsys Design Compiler, DFT insertion & ATPG, Formality equivalence, Cadence First Encounter PnR, PrimeTime PX power, and SDF-annotated GLS.",
+    skills: ["Verilog HDL", "RTL-to-GDSII", "ASIC Flow", "SpyGlass", "Design Compiler", "DFT", "Formality", "Encounter", "PrimeTime"],
+    image: "/assets/El-Temsah_Certificate.png",
+  },
+  {
+    id: 17,
+    title: "ASP.NET Backend Development Career Training",
+    issuer: "TechMaster Academy",
+    year: "2026",
+    completionDate: "10/2026",
+    duration: "8 Weeks (40 hrs/week)",
+    link: "https://drive.google.com/file/d/1YdZ_Pu-P5jKpjBVXnQ2xkw2bTkDWxI_v/view?usp=sharing",
+    description:
+      "Certificate of Appreciation for successfully completing the ASP.NET Backend Development Training with strong proficiency in building scalable and maintainable backend applications. Mentored by Eng. Mohamed Ayman and Eng. Tarek Magdy. Built CareSync healthcare platform as the capstone project.",
+    skills: [".NET 10", "C# 13", "ASP.NET Core", "Clean Architecture", "EF Core", "SQL Server", "Minimal APIs", "REST APIs"],
+    image: "/assets/TechMaster.png",
+  },
+  {
+    id: 16,
+    title: "Front-End Development — Gig Skill Boost Program",
+    issuer: "Nile University (IECC) & Banque Misr Foundation",
+    year: "2026",
+    completionDate: "26/09/2026",
+    link: "https://drive.google.com/file/d/1EPiN--nY7B36o1-sG398dHalfCsYJrAW/view?usp=sharing",
+    description:
+      "Successfully completed the Front End Development course in the Gig Skill Boost Program, offered by Nile University Innovation, Entrepreneurship and Competitiveness Center (NU IECC) and funded by Banque Misr Foundation for Community Development. Developed GEM, an enterprise gym and membership management system, as the capstone project.",
+    skills: ["React 18", "TypeScript", "Tailwind CSS", "FastAPI", "Python", "Full-Stack", "REST APIs"],
+    image: "/assets/Guru.png",
+  },
+  {
+    id: 15,
+    title: "Web Development using .NET (144 hrs)",
+    issuer: "Information Technology Institute (ITI)",
+    year: "2026",
+    completionDate: "25/09/2026",
+    duration: "144 Hours",
+    link: "https://drive.google.com/file/d/1QIRjCe3RdkxhBjPP6NE5Mmc1I6lffEHw/view?usp=sharing",
+    description:
+      "Completed 144 hours of intensive professional training at ITI covering Database Fundamentals using SQL Server (24 hrs), C# Programming Fundamentals (42 hrs), Entity Framework (18 hrs), ASP.NET MVC (36 hrs), Generative AI, AI Agents & Workflow Automation (12 hrs), and Freelancing Fundamentals (12 hrs). Issued under chairmanship of Dr. Heba Saleh.",
+    skills: [".NET", "C#", "ASP.NET MVC", "Entity Framework", "SQL Server", "Generative AI", "AI Agents", "Freelancing"],
+    image: "/assets/ITI_Certification_.NET2.jpg.jpeg",
+  },
+  {
     id: 14,
     title: "Digital System Design using Verilog HDL",
     issuer: "Verilog HDL Certification",
@@ -292,6 +398,61 @@ export const certifications = [
 /* =========== Projects ===========  */
 export const projects = [
   {
+    id: 111,
+    title: "CareSync — Modern Clinic & Healthcare Management Platform",
+    description:
+      "A comprehensive enterprise healthcare platform designed to streamline clinical workflows across three integrated portals: (1) Patient Portal with online appointment booking across specialized departments, health vitals tracking (blood pressure, blood glucose, heart rate), digital E-Prescriptions, lab reports, and billing history; (2) Doctor Portal with real-time patient queue management, clinical consultation notes, diagnostic records, and prescription generation; and (3) Admin Portal with operational KPI dashboards (occupancy, clinic revenue, daily visits), department/doctor directory, appointment auditing, and administrative activity logs. Architected with .NET 10, C# 13, ASP.NET Core Minimal APIs, and Modular Clean Architecture across 25 independent projects with EF Core, SQL Server, FluentValidation, Global Exception Middleware, and OpenAPI/Swagger documentation, connected to a React 19 + TypeScript frontend.",
+    date: "October 2026",
+    duration: "8 weeks · Capstone",
+    tags: [
+      ".NET 10",
+      "C# 13",
+      "ASP.NET Core",
+      "Minimal APIs",
+      "Clean Architecture",
+      "EF Core",
+      "SQL Server",
+      "FluentValidation",
+      "Swagger",
+      "React 19",
+      "TypeScript",
+      "Full-Stack",
+    ],
+    image: "/assets/caresync.png",
+    links: {
+      demo: "https://clinic-mange-techmaster.vercel.app",
+      github: "https://github.com/nadaashraf25003/clinic-mange-techmaster",
+      swagger: "https://tech-master-clinic-management.runasp.net/swagger",
+    },
+  },
+  {
+    id: 110,
+    title: "GEM — Modern Gym & Membership Management System",
+    description:
+      "An enterprise-grade full-stack platform designed to digitize and automate daily gym operations. Capstone project for the Gig Skill Boost Program (Nile University & Banque Misr Foundation). Key features include: Public Portal with membership tiers, online registration & digital QR pass lookup; Multi-Branch Support with real-time switching; Fast Reception Check-In with 1-click QR/ID check-in & live visitor counter; 1-Click Member Approval workflow; Members & Plans directory with expiration status badges; Biometric & BMI Tracker with weight trend analytics; Coach Rosters & weekly timetables; Multi-channel Billing & Invoices (Cash/Card/Transfer) with printable receipts; and an Executive Dashboard with real-time KPI metrics and revenue charts.",
+    date: "September 2026",
+    duration: "Capstone Project",
+    tags: [
+      "React 18",
+      "TypeScript",
+      "Tailwind CSS",
+      "FastAPI",
+      "Python",
+      "SQLAlchemy",
+      "Pydantic",
+      "SQLite",
+      "JWT Auth",
+      "Vite",
+      "Full-Stack",
+    ],
+    image: "/assets/GYM_GURU.png",
+    links: {
+      demo: "https://fitness-my-gym.vercel.app/",
+      github: "https://github.com/nadaashraf25003/Fitness",
+      video: "https://drive.google.com/file/d/1DjIiwXyp75QDffN4IPd3l4szk97k__bX/view",
+    },
+  },
+  {
     id: 109,
     title: "Azkar Platform — Full-Stack Islamic Web Application",
     description:
@@ -318,16 +479,28 @@ export const projects = [
   },
   {
     id: 101,
-    title: "Low-Power Multi-Clock UART Digital System (RTL-to-GDS)",
+    title: "RTL-to-GDSII Implementation of a Low-Power Multi-Clock Domain SoC Controller",
     description:
-      "A complete ASIC digital system implementing a UART-controlled architecture performing register-file read/write and ALU processing. Engineered with asynchronous FIFO for clock-domain crossing, clock gating, and power optimization. Carried from Verilog RTL through Synopsys Design Compiler synthesis, SpyGlass Lint/CDC/RDC, Formality equivalence checking, and physical implementation to GDSII.",
-    date: "August 2026",
-    duration: "3 months",
-    tags: ["Verilog HDL", "Design Compiler", "SpyGlass", "Formality", "ASIC Flow", "RTL-to-GDS", "Digital IC"],
-    image: "",
+      "An autonomous multi-clock domain SoC controller designed and implemented from Verilog RTL down to signoff GDSII. Features oversampled UART RX/TX, a 12-state master controller FSM (SYS_CTRL), register file, 16-bit ALU with latch-based clock gating (TLATNCAX12M) to eliminate dynamic power when idle, and dual-clock asynchronous FIFO with Gray-code synchronizers for safe CDC. Successfully achieved complete ASIC signoff: 100% testbench pass in QuestaSim; 0 fatal errors and 0 unresolved CDC/RDC crossings in Synopsys SpyGlass; zero setup violations across 1,856 cells in Design Compiler Ultra; 99.65% ATPG test coverage (4 scan chains, 379 scan FFs) in DFT Compiler; 100% equivalence in Formality; clean PnR in Cadence First Encounter (0 DRC, 0 LVS, Setup WNS = +3.571 ns); 0.4061 mW average power in PrimeTime PX; and 6/6 GLS test cases under full SDF back-annotation.",
+    date: "September 2026",
+    duration: "3 months · Graduation Project",
+    tags: [
+      "Verilog HDL",
+      "RTL-to-GDSII",
+      "ASIC Flow",
+      "Synopsys DC",
+      "SpyGlass CDC/RDC",
+      "DFT Compiler",
+      "Formality",
+      "Cadence Encounter",
+      "PrimeTime PX",
+      "Digital IC",
+    ],
+    image: "/assets/El-Temsah_Certificate.png",
     links: {
       demo: "",
-      github: "",
+      github: "https://github.com/nadaashraf25003/uart-soc-rtl-to-gdsii",
+      report: "https://drive.google.com/file/d/1FuDpx5238zuMp4CbGY7UYfgGw6TVSDdM/view?usp=sharing",
     },
   },
   {

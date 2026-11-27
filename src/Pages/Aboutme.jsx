@@ -10,7 +10,7 @@ function Aboutme() {
       color: "from-cyan-500 to-blue-600",
     },
     {
-      number: "12+",
+      number: "14+",
       label: "Engineered Projects",
       subtext: "RTL, ASIC & Full-Stack",
       icon: "fa-solid fa-microchip",
@@ -24,9 +24,9 @@ function Aboutme() {
       color: "from-orange-500 to-rose-500",
     },
     {
-      number: "8+",
+      number: "12+",
       label: "Diplomas & Certs",
-      subtext: "Digital IC, DEPI, ITI, NTI",
+      subtext: "Digital IC (ASIC), TechMaster, ITI, Gig",
       icon: "fa-solid fa-award",
       color: "from-emerald-500 to-teal-600",
     },
